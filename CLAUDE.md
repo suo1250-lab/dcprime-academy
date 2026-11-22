@@ -5,6 +5,7 @@
 - **스타일**: Tailwind CSS v4 (`@tailwindcss/vite`)
 - **DB/백엔드**: Supabase (PostgreSQL + Storage), 클라이언트에서 anon key로 직접 읽고 씀 (서버 API 없음)
 - **배포**: Cloudflare Pages (`dcprime.co.kr` 도메인 연결) — 빌드 명령 `npm run build`, 출력 폴더 `dist` (별도 어댑터/설정 파일 없이 정적 빌드 그대로 배포)
+- **도메인**: `dcprime.co.kr`은 **가비아**에서 구매 (등록 2026.05.28, **만료 2029.05.28**). 가비아 네임서버를 Cloudflare(`arushi.ns.cloudflare.com`, `tony.ns.cloudflare.com`)로 돌려놔서 DNS 레코드는 Cloudflare에서 관리 — 가비아에서는 연장 결제만, DNS는 건드리지 말 것
 - **코드 저장소**:
   - `origin` → `kimikimim/dcprime-academy`
   - `suo1250` → `suo1250-lab/dcprime-academy`
