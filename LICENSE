@@ -1,15 +1,16 @@
-Copyright (c) 2026 kim. All Rights Reserved.
+Copyright (c) 2026 김성준 (Kim Seongjun). All Rights Reserved.
+
+본 저장소의 소스코드, 마크업, 스타일, 설정, 문서 등 모든 저작물의 저작권은
+위 저작권자에게 있습니다. 저작권자의 사전 서면 허락 없이 전부 또는 일부를
+복제, 수정, 배포, 2차적 저작물 작성, 판매, 재사용하는 것을 금지합니다.
 
 This repository and its contents (including but not limited to source code,
-markup, styles, and configuration) are proprietary and confidential.
+markup, styles, configuration, and documentation) are proprietary and
+confidential. No part may be copied, modified, merged, published, distributed,
+sublicensed, sold, or otherwise used, in whole or in part, without the prior
+written permission of the copyright holder.
 
-No part of this repository may be copied, modified, merged, published,
-distributed, sublicensed, sold, or otherwise used, in whole or in part,
-without the prior written permission of the copyright holder.
-
-This code is made available in this repository for hosting, deployment,
-and collaboration purposes only. Public visibility of this repository does
-NOT grant any license, right, or permission to use, copy, or redistribute
-its contents.
+Access to or hosting of this repository does NOT grant any license, right,
+or permission to use, copy, or redistribute its contents.
 
 All rights not expressly granted are reserved.
