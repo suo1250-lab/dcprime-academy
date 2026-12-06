@@ -24,11 +24,19 @@
 </section>
 
 <style>
-  /* 모든 기기: 헤더(73px)를 제외한 화면 전체를 채움 */
+  /* 헤더(73px)를 뺀 화면을 넘지 않게 하되, 휴대폰은 세로 4:5, PC는 16:9 비율에 맞춰
+     글자가 들어간 이미지 배너가 잘리지 않게 한다 */
   #hero-slides-wrapper,
   .hero-slide {
-    min-height: calc(100vh - 73px);
-    min-height: calc(100svh - 73px);
+    height: min(calc(100vh - 73px), 125vw);
+    height: min(calc(100svh - 73px), 125vw);
+  }
+  @media (min-width: 768px) {
+    #hero-slides-wrapper,
+    .hero-slide {
+      height: min(calc(100vh - 73px), 56.25vw);
+      height: min(calc(100svh - 73px), 56.25vw);
+    }
   }
 </style>
 
@@ -41,12 +49,11 @@
   );
 
   (async () => {
-    const { data: slides } = await supabase
-      .from('hero_slides')
-      .select('*')
-      .eq('is_active', true)
-      .order('sort_order')
-      .order('created_at');
+    // 주소 끝에 ?preview=hero 를 붙이면 숨김(비활성) 배너도 미리 볼 수 있다
+    const preview = new URLSearchParams(location.search).get('preview') === 'hero';
+    let query = supabase.from('hero_slides').select('*');
+    if (!preview) query = query.eq('is_active', true);
+    const { data: slides } = await query.order('sort_order').order('created_at');
 
     if (!slides || slides.length === 0) return;
 
@@ -55,10 +62,28 @@
     const dotsEl  = document.getElementById('hero-dots')!;
 
     // 슬라이드 HTML 생성
-    wrapper.innerHTML = slides.map((s, i) => `
-      <div class="hero-slide absolute inset-0 transition-opacity duration-700 ${i === 0 ? 'opacity-100' : 'opacity-0 pointer-events-none'}">
-        <img src="${s.image_url || ''}" alt="${s.title || ''}"
-             class="absolute inset-0 w-full h-full object-cover" />
+    const esc = (v: unknown) => String(v ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+    // 휴대폰(767px 이하)에서는 모바일 이미지가 있으면 그것을 쓴다
+    const picture = (s: any, cls: string, alt: string) => `
+      <picture>
+        ${s.mobile_image_url ? `<source media="(max-width: 767px)" srcset="${esc(s.mobile_image_url)}">` : ''}
+        <img src="${esc(s.image_url)}" alt="${esc(alt)}" class="${cls}" ${alt ? '' : 'aria-hidden="true"'} />
+      </picture>`;
+    const state = (i: number) => (i === 0 ? 'opacity-100' : 'opacity-0 pointer-events-none');
+
+    wrapper.innerHTML = slides.map((s, i) => {
+      // 글자 칸을 모두 비운 슬라이드 = 글자가 들어간 이미지 배너: 글자·어두운 막 없이 이미지 전체가 링크
+      if (!s.eyebrow && !s.title && !s.subtitle && !s.cta_text) {
+        const inner = `
+          <div class="absolute inset-0 scale-110 blur-2xl opacity-60">${picture(s, 'w-full h-full object-cover', '')}</div>
+          ${picture(s, 'relative w-full h-full object-contain', '메인 배너')}`;
+        return s.cta_link
+          ? `<a href="${esc(s.cta_link)}" class="hero-slide absolute inset-0 block overflow-hidden transition-opacity duration-700 ${state(i)}" aria-label="메인 배너 · 자세히 보기">${inner}</a>`
+          : `<div class="hero-slide absolute inset-0 overflow-hidden transition-opacity duration-700 ${state(i)}">${inner}</div>`;
+      }
+      return `
+      <div class="hero-slide absolute inset-0 transition-opacity duration-700 ${state(i)}">
+        ${picture(s, 'absolute inset-0 w-full h-full object-cover', s.title || '')}
         <div class="absolute inset-0 bg-black/45"></div>
         <div class="relative z-10 flex flex-col items-center justify-center h-full text-center px-6 py-20">
           ${s.eyebrow ? `<p class="text-xs font-semibold tracking-widest text-white/70 uppercase mb-3">${s.eyebrow}</p>` : ''}
@@ -68,8 +93,8 @@
             ? `<a href="${s.cta_link}" class="inline-block bg-brand text-white font-semibold px-8 py-3 rounded-full hover:opacity-90 transition-opacity">${s.cta_text}</a>`
             : ''}
         </div>
-      </div>
-    `).join('');
+      </div>`;
+    }).join('');
 
     wrapper.style.position = 'relative';
 

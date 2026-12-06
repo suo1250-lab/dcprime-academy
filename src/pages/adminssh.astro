@@ -51,10 +51,16 @@ import Layout from '../components/layout/Layout.astro';
             <p class="text-xs text-gray-400 mb-4">메인 화면 상단 배너입니다. 순서가 작을수록 먼저 나오고, 끄면(비활성) 화면에서 숨겨집니다.</p>
             <input type="hidden" id="hero-edit-id" />
             <div class="mb-3">
-              <p class="text-xs text-gray-500 mb-2">배너 이미지 (가로로 넓은 사진 권장)</p>
+              <p class="text-xs text-gray-500 mb-2">배너 이미지 · PC용 (가로 1920×1080 권장)</p>
               <input type="file" id="hero-image-input" accept="image/*" class="text-sm text-gray-500 file:mr-3 file:py-1.5 file:px-4 file:rounded-lg file:border-0 file:text-sm file:bg-gray-100 file:text-gray-700 hover:file:bg-gray-200 cursor-pointer" />
               <img id="hero-image-preview" class="hidden mt-2 w-full max-w-xs aspect-video object-cover rounded-lg border border-gray-200" />
             </div>
+            <div class="mb-3">
+              <p class="text-xs text-gray-500 mb-2">휴대폰용 이미지 (선택 · 세로 1080×1350 권장, 없으면 PC용을 씁니다)</p>
+              <input type="file" id="hero-mobile-input" accept="image/*" class="text-sm text-gray-500 file:mr-3 file:py-1.5 file:px-4 file:rounded-lg file:border-0 file:text-sm file:bg-gray-100 file:text-gray-700 hover:file:bg-gray-200 cursor-pointer" />
+              <img id="hero-mobile-preview" class="hidden mt-2 w-32 aspect-[4/5] object-cover rounded-lg border border-gray-200" />
+            </div>
+            <p class="text-xs text-gray-400 mb-3 leading-relaxed">글자가 이미 들어간 이미지라면 아래 윗줄·제목·부제·버튼 글씨를 모두 비워 두세요. 글자 없이 이미지만 보이고, 이미지를 누르면 "버튼 링크"로 이동합니다.</p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
               <div>
                 <label class="block text-xs text-gray-500 mb-1">윗줄 (작은 글씨)</label>
@@ -1073,8 +1079,11 @@ import Layout from '../components/layout/Layout.astro';
     (document.getElementById('hero-sort-input') as HTMLInputElement).value = '0';
     (document.getElementById('hero-active-input') as HTMLInputElement).checked = true;
     (document.getElementById('hero-image-input') as HTMLInputElement).value = '';
+    (document.getElementById('hero-mobile-input') as HTMLInputElement).value = '';
     const preview = document.getElementById('hero-image-preview') as HTMLImageElement;
     preview.src = ''; preview.classList.add('hidden');
+    const mPreview = document.getElementById('hero-mobile-preview') as HTMLImageElement;
+    mPreview.src = ''; mPreview.classList.add('hidden');
     document.getElementById('hero-form-title')!.textContent = '슬라이드 추가';
     document.getElementById('submit-hero-btn')!.textContent = '추가';
     document.getElementById('cancel-hero-btn')!.classList.add('hidden');
@@ -1096,14 +1105,14 @@ import Layout from '../components/layout/Layout.astro';
         <img src="${escHtml(h.image_url || '')}" alt="배너" class="w-24 h-14 rounded-lg object-cover bg-gray-100 flex-shrink-0" onerror="this.style.opacity='0.2'" />
         <div class="flex-1 min-w-0">
           <p class="text-sm font-semibold text-gray-900 truncate">
-            ${escHtml(h.title || '대치프라임')}
+            ${escHtml(h.title || (h.cta_text ? '대치프라임' : `이미지 배너 → ${h.cta_link || '링크 없음'}`))}
             ${h.is_active ? '' : '<span class="ml-1 text-xs text-gray-400 font-normal">(숨김)</span>'}
           </p>
           <p class="text-xs text-gray-400 truncate">${escHtml(h.subtitle || '')} · 버튼: ${escHtml(h.cta_text || '')} → ${escHtml(h.cta_link || '')} · 순서 ${h.sort_order}</p>
         </div>
         <div class="flex gap-3 flex-shrink-0">
           <button data-id="${h.id}"
-            data-image="${escAttr(h.image_url ?? '')}" data-eyebrow="${escAttr(h.eyebrow ?? '')}"
+            data-image="${escAttr(h.image_url ?? '')}" data-mobile="${escAttr(h.mobile_image_url ?? '')}" data-eyebrow="${escAttr(h.eyebrow ?? '')}"
             data-title="${escAttr(h.title ?? '')}" data-subtitle="${escAttr(h.subtitle ?? '')}"
             data-ctatext="${escAttr(h.cta_text ?? '')}" data-ctalink="${escAttr(h.cta_link ?? '')}"
             data-sort="${h.sort_order}" data-active="${h.is_active ? '1' : '0'}"
@@ -1125,6 +1134,8 @@ import Layout from '../components/layout/Layout.astro';
         (document.getElementById('hero-active-input') as HTMLInputElement).checked = btn.dataset.active === '1';
         const preview = document.getElementById('hero-image-preview') as HTMLImageElement;
         if (btn.dataset.image) { preview.src = btn.dataset.image; preview.classList.remove('hidden'); }
+        const mPreview = document.getElementById('hero-mobile-preview') as HTMLImageElement;
+        if (btn.dataset.mobile) { mPreview.src = btn.dataset.mobile; mPreview.classList.remove('hidden'); } else { mPreview.src = ''; mPreview.classList.add('hidden'); }
         document.getElementById('hero-form-title')!.textContent = '슬라이드 수정';
         document.getElementById('submit-hero-btn')!.textContent = '수정 완료';
         document.getElementById('cancel-hero-btn')!.classList.remove('hidden');
@@ -1153,6 +1164,21 @@ import Layout from '../components/layout/Layout.astro';
     reader.readAsDataURL(file);
   });
 
+  document.getElementById('hero-mobile-input')?.addEventListener('change', (e) => {
+    const file = (e.target as HTMLInputElement).files?.[0];
+    if (!file) return;
+    const preview = document.getElementById('hero-mobile-preview') as HTMLImageElement;
+    preview.src = URL.createObjectURL(file);
+    preview.classList.remove('hidden');
+  });
+
+  async function uploadHeroImage(file: File, suffix = ''): Promise<{ url?: string; error?: string }> {
+    const path = `hero-${Date.now()}${suffix}.${file.name.split('.').pop()}`;
+    const { error } = await supabase.storage.from('hero-images').upload(path, file, { upsert: true });
+    if (error) return { error: error.message };
+    return { url: supabase.storage.from('hero-images').getPublicUrl(path).data.publicUrl };
+  }
+
   document.getElementById('submit-hero-btn')?.addEventListener('click', async () => {
     const eyebrow  = (document.getElementById('hero-eyebrow-input') as HTMLInputElement).value.trim();
     const title    = (document.getElementById('hero-title-input') as HTMLInputElement).value.trim();
@@ -1174,21 +1200,15 @@ import Layout from '../components/layout/Layout.astro';
     const btn = document.getElementById('submit-hero-btn') as HTMLButtonElement;
     btn.disabled = true; btn.textContent = '처리 중...';
 
-    let image_url: string | undefined;
-    if (file) {
-      const ext = file.name.split('.').pop();
-      const path = `hero-${Date.now()}.${ext}`;
-      const { data: up, error: upErr } = await supabase.storage.from('hero-images').upload(path, file, { upsert: true });
-      if (upErr) {
-        msg.textContent = '이미지 업로드 실패: ' + upErr.message; msg.classList.remove('hidden');
-        btn.disabled = false; btn.textContent = heroEditId ? '수정 완료' : '추가';
-        return;
-      }
-      if (up) {
-        const { data: urlData } = supabase.storage.from('hero-images').getPublicUrl(path);
-        image_url = urlData.publicUrl;
-      }
+    const mobileFile = (document.getElementById('hero-mobile-input') as HTMLInputElement).files?.[0];
+    const uploads: { url?: string; error?: string }[] = await Promise.all([file ? uploadHeroImage(file) : {}, mobileFile ? uploadHeroImage(mobileFile, '-m') : {}]);
+    const upErr = uploads.find(u => u.error)?.error;
+    if (upErr) {
+      msg.textContent = '이미지 업로드 실패: ' + upErr; msg.classList.remove('hidden');
+      btn.disabled = false; btn.textContent = heroEditId ? '수정 완료' : '추가';
+      return;
     }
+    const [image_url, mobile_image_url] = uploads.map(u => u.url);
 
     const payload: any = {
       eyebrow: eyebrow || null, title: title || null, subtitle: subtitle || null,
@@ -1196,6 +1216,7 @@ import Layout from '../components/layout/Layout.astro';
       sort_order: sortOrder, is_active: isActive,
     };
     if (image_url) payload.image_url = image_url;
+    if (mobile_image_url) payload.mobile_image_url = mobile_image_url; // supabase-hero-mobile.sql 실행 후 저장됨
 
     let error;
     if (heroEditId) {
