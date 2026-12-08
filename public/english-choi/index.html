@@ -135,6 +135,9 @@ footer{padding:40px 0;font-size:14px;color:var(--mut);border-top:1px solid var(-
  .tv{transform:none}
 }
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+/* 홈페이지 반영 시 수정: 휴대폰에서 소개 줄이 단어 중간에 끊기고, 영상 설명이 '소리 켜기' 버튼과 겹치던 문제 */
+.nw{white-space:nowrap}
+@media(max-width:900px){.vbox .vl{max-width:calc(100% - 118px);font-size:12px;line-height:1.4;padding:4px 8px}.vbox .snd{font-size:12px;padding:4px 10px}}
 </style></head><body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WC6W34DC" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div id="bar"></div>
@@ -144,7 +147,7 @@ footer{padding:40px 0;font-size:14px;color:var(--mut);border-top:1px solid var(-
 <video autoplay muted loop playsinline poster="media/hero.jpg"><source src="media/hero.mp4" type="video/mp4"></video>
 <div class="w"><div class="k">2027 예비 고1 · 고2 겨울방학 영어</div>
 <h1>해석이 곧<br><b>이해</b>는 아니기에.</h1>
-<div class="sub">최용우 선생님 · 前 메가스터디 · 前 대치명인<br>유튜브 ‘영용쌤’ 수능특강 영어 해설 104편</div>
+<div class="sub"><span class="nw">최용우 선생님</span> · <span class="nw">前 메가스터디</span> · <span class="nw">前 대치명인</span><br><span class="nw">유튜브 ‘영용쌤’</span> <span class="nw">수능특강 영어 해설 104편</span></div>
 <div class="btns"><a class="btn" href="#intro">▶ 3분 소개 영상 보기</a><a class="btn2" href="#contact">겨울방학 상담</a></div></div>
 <div class="live"><i></i>실제 강의 장면 · 유튜브 ‘영용쌤’</div><div class="cue"></div>
 </header>
