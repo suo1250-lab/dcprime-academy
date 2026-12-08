@@ -93,7 +93,7 @@ const divisions = ['임원진', '데스크와 튜터', '초등부', '중등부',
         ${classUrl ? `
           <a href="${esc(classUrl)}" ${external ? 'target="_blank" rel="noopener noreferrer"' : ''} onclick="event.stopPropagation()"
              class="inline-flex items-center gap-1 rounded-full border border-brand/30 px-2.5 py-1 text-xs font-semibold text-brand hover:bg-brand hover:text-white transition-colors">
-            수업 소개 보기 <span aria-hidden="true">→</span>
+            ${['총원장', '원장', '부원장'].includes(String(f.role ?? '').trim()) ? `${esc(String(f.role).trim())}소개 바로가기` : '수업 소개 보기'} <span aria-hidden="true">→</span>
           </a>` : ''}
       </div>
     `;

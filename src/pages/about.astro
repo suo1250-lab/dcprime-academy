@@ -3,7 +3,7 @@ import Layout from '../components/layout/Layout.astro';
 
 const tabs = [
   { label: '학원특징', id: 'features', key: 'about_features' },
-  { label: 'HISTORY', id: 'history',  key: 'about_history' },
+  { label: '학원을 운영하며', id: 'director', key: null },  // 원장 소개 랜딩(/director/)을 그대로 보여줌. 예전 HISTORY(about_history)는 사용 안 함
   { label: 'SPACE',   id: 'space',    key: null },
   { label: '학원생활 관리규정', id: 'rules', key: 'about_rules' },
 ];
@@ -45,13 +45,6 @@ const campuses = [
       <!-- 학원특징 -->
       <div id="panel-features" class="about-panel">
         <div id="content-features" class="page-content-area text-gray-700 leading-relaxed">
-          <p class="text-gray-400 text-sm text-center py-10">불러오는 중...</p>
-        </div>
-      </div>
-
-      <!-- HISTORY -->
-      <div id="panel-history" class="about-panel hidden">
-        <div id="content-history" class="page-content-area text-gray-700 leading-relaxed">
           <p class="text-gray-400 text-sm text-center py-10">불러오는 중...</p>
         </div>
       </div>
@@ -112,6 +105,12 @@ const campuses = [
         </div>
       </div>
 
+    </div>
+
+    <!-- 학원을 운영하며: 원장 소개 랜딩을 화면 전체 폭으로 (본문 틀 밖) -->
+    <div id="panel-director" class="about-panel hidden -mt-6">
+      <div id="director-host"><p class="text-gray-400 text-sm text-center py-10">불러오는 중...</p></div>
+      <p class="text-center py-6"><a href="/director/" class="text-sm text-gray-500 underline underline-offset-4 hover:text-brand">원장 소개 페이지 따로 열기</a></p>
     </div>
   </div>
 </Layout>
@@ -180,6 +179,40 @@ const campuses = [
     `).join('');
   }
 
+  // /director/ 랜딩을 Shadow DOM에 넣어 사이트 스타일과 섞이지 않게 보여준다.
+  // (iframe은 랜딩의 100vh 레이아웃 때문에 높이를 맞출 수 없어 쓰지 않음)
+  let directorLoaded = false;
+  async function loadDirector() {
+    if (directorLoaded) return;
+    directorLoaded = true;
+    const host = document.getElementById('director-host');
+    if (!host) return;
+    try {
+      const res = await fetch('/director/');
+      if (!res.ok) throw new Error(String(res.status));
+      const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+      // 웹폰트(@font-face)는 문서 쪽에 있어야 그림자 영역에서도 적용됨
+      doc.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]').forEach(l => {
+        if (!document.querySelector(`link[href="${l.href}"]`)) document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: l.href }));
+      });
+      const css = [...doc.querySelectorAll('style')].map(st => st.textContent ?? '').join('\n')
+        .replace(/:root\s*\{/g, ':host{').replace(/html\s*,\s*body\s*\{/g, ':host{display:block;');
+      doc.querySelectorAll('script, noscript').forEach(n => n.remove());
+      const root = host.shadowRoot ?? host.attachShadow({ mode: 'open' });
+      root.innerHTML = `<style>${css}</style>${doc.body.innerHTML}`;
+      // 목차(#s1 등) 링크는 그림자 영역 안에서 스크롤
+      root.addEventListener('click', e => {
+        const a = (e.target as HTMLElement).closest?.('a[href^="#"]') as HTMLAnchorElement | null;
+        if (!a) return;
+        e.preventDefault();
+        root.getElementById(a.getAttribute('href')!.slice(1))?.scrollIntoView({ behavior: 'smooth' });
+      });
+    } catch {
+      directorLoaded = false;
+      host.innerHTML = '<p class="text-gray-400 text-sm text-center py-10">불러오지 못했습니다. <a class="underline" href="/director/">원장 소개 페이지</a>에서 보실 수 있습니다.</p>';
+    }
+  }
+
   function activeCampus(): string {
     const btn = document.querySelector<HTMLButtonElement>('.space-campus-btn.bg-brand');
     return btn?.dataset.campus || 'neunggok';
@@ -207,6 +240,7 @@ const campuses = [
         document.getElementById(`panel-${id}`)?.classList.remove('hidden');
 
         if (id === 'space') loadGallery(activeCampus());
+        else if (id === 'director') loadDirector();
         else if (tab.dataset.key && tab.dataset.key !== 'null') loadContent(tab.dataset.key, `content-${id}`);
       });
     });
