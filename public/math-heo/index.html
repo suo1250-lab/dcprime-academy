@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>허선영 선생님 · 대치프라임 장곡관 수학</title>
+<meta name="description" content="오늘 배운 개념은, 오늘 끝냅니다. 자정 인증 개념학습노트 · 주간 테스트 · DMT 실전 모의고사">
+<meta property="og:type" content="website"><meta property="og:site_name" content="대치프라임학원">
+<meta property="og:title" content="허선영 선생님 · 대치프라임 장곡관 수학"><meta property="og:description" content="오늘 배운 개념은, 오늘 끝냅니다. 자정 인증 개념학습노트 · 주간 테스트 · DMT 실전 모의고사">
+<meta property="og:url" content="https://dcprime.co.kr/math-heo/"><meta property="og:image" content="https://dcprime.co.kr/math-heo/og.jpg">
+<link rel="canonical" href="https://dcprime.co.kr/math-heo/"><link rel="icon" type="image/png" href="/favicon-circle.png">
+<!-- 방문자 분석: src/components/Gtm.astro와 같은 GTM·GA4 -->
+<script>
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WC6W34DC');
+var ga=document.createElement('script');ga.async=true;ga.src='https://www.googletagmanager.com/gtag/js?id=G-CHTRRBGMQP';document.head.appendChild(ga);
+window.gtag=function(){window.dataLayer.push(arguments);};gtag('js',new Date());gtag('config','G-CHTRRBGMQP');
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--paper:#F4F1EA;--paper2:#EBE7DE;--ink:#141414;--mute:#7a766e;--hair:#d8d2c6;--rule:#dfd9cd;--red:#E0242C}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Pretendard",sans-serif;color:var(--ink);word-break:keep-all;-webkit-font-smoothing:antialiased;
+ background:var(--paper) repeating-linear-gradient(to bottom,transparent 0 33px,var(--rule) 33px 34px)}
+.margin{position:fixed;top:0;bottom:0;left:max(20px,calc(50% - 600px));width:1px;background:var(--red);opacity:.55;z-index:0}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 40px 0 72px}
+.chk{display:inline-block;background:#FFE14D;color:#111;font:600 12px/1.5 "Pretendard";padding:1px 8px;border-radius:3px;vertical-align:middle;margin-left:6px;letter-spacing:0}
+.draft{position:fixed;top:12px;right:12px;z-index:9;background:#FFE14D;color:#111;font:600 12px/1.4 "Pretendard";padding:6px 10px;border-radius:4px}
+.pg{position:fixed;left:max(28px,calc(50% - 592px));bottom:22px;z-index:5;font:500 12px/1 "Pretendard";color:var(--mute);background:var(--paper);padding:4px 6px}
+.pg b{color:var(--ink);font-weight:700}
+header{display:flex;justify-content:space-between;align-items:center;padding:28px 0;font-size:13px;color:var(--mute)}
+header img{height:30px}
+/* hero */
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:end;padding:64px 0 96px}
+.date{font-size:13px;color:var(--mute);letter-spacing:.04em}
+h1{font-weight:800;font-size:clamp(44px,6.4vw,88px);line-height:1.12;letter-spacing:-.055em;margin-top:22px}
+h1 .soft{font-weight:200}
+.hero .sub{font-size:18px;line-height:1.85;color:#3d3a34;margin-top:32px;max-width:520px}
+.idcard{background:#fff;padding:14px 14px 18px;box-shadow:0 1px 0 var(--hair),0 30px 40px -30px rgba(0,0,0,.35);transform:rotate(1.2deg)}
+.idcard img{width:100%;display:block;aspect-ratio:6/5;object-fit:cover}
+.idcard b{display:block;font-size:22px;margin-top:14px;letter-spacing:-.02em}
+.idcard span{display:block;font-size:13px;color:var(--mute);line-height:1.7;margin-top:4px}
+.tape{position:absolute;width:110px;height:26px;background:rgba(230,224,210,.85);top:-12px;left:50%;margin-left:-55px;transform:rotate(-3deg)}
+.idwrap{position:relative}
+/* sections */
+section{padding:104px 0;border-top:1px solid var(--ink)}
+.sec-h{display:grid;grid-template-columns:140px 1fr;gap:24px;align-items:baseline;margin-bottom:48px}
+.sec-h .no{font-size:13px;color:var(--mute)}
+.sec-h .no b{display:block;font-size:40px;font-weight:200;color:var(--ink);letter-spacing:-.04em;line-height:1}
+h2{font-weight:300;font-size:clamp(28px,3.6vw,46px);line-height:1.32;letter-spacing:-.04em}
+h2 strong{font-weight:800}
+.lead{font-size:18px;line-height:1.9;color:#3d3a34;max-width:700px;margin-top:22px}
+/* director note */
+.dnote{display:grid;grid-template-columns:140px 1fr;gap:24px}
+.dnote blockquote{font-size:clamp(26px,3.2vw,40px);font-weight:300;line-height:1.5;letter-spacing:-.035em}
+.dnote blockquote b{font-weight:800}
+.dnote cite{display:block;font-style:normal;font-size:14px;color:var(--mute);margin-top:22px}
+.words{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.words span{border:1px solid var(--ink);padding:6px 14px;font-size:15px;font-weight:600;background:var(--paper)}
+/* day */
+.day{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.clock{display:flex;align-items:baseline;gap:14px;margin-bottom:22px}
+.clock b{font-size:84px;font-weight:200;letter-spacing:-.05em;line-height:1}
+.clock span{font-size:14px;color:var(--mute)}
+.checks{list-style:none;border-top:1px solid var(--ink)}
+.checks li{display:grid;grid-template-columns:28px 1fr;padding:15px 0;border-bottom:1px solid var(--hair);font-size:16px;line-height:1.65}
+.checks li::before{content:"";width:14px;height:14px;border:1.5px solid var(--ink);margin-top:5px}
+.checks li.done::before{background:var(--ink)}
+.why{margin-top:34px;padding:22px 24px;background:#fff;border-left:3px solid var(--ink);font-size:15px;line-height:1.85;color:#3d3a34}
+.why b{color:var(--ink)}
+.spec{display:flex;gap:28px;margin-top:22px;font-size:13px;color:var(--mute)}
+.spec b{display:block;font-size:26px;font-weight:300;color:var(--ink);letter-spacing:-.03em}
+.photos{position:relative;height:560px}
+.photos img{position:absolute;width:62%;background:#fff;padding:10px;box-shadow:0 1px 0 var(--hair),0 26px 40px -26px rgba(0,0,0,.4)}
+.photos .a{left:0;top:0;transform:rotate(-2.5deg)}
+.photos .b{right:0;top:150px;transform:rotate(2deg)}
+.photos p{position:absolute;bottom:0;left:0;font-size:12px;color:var(--mute)}
+/* week */
+.cycle{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);margin-top:8px}
+.cycle div{padding:22px 20px 26px 0;border-right:1px solid var(--hair);position:relative}
+.cycle div:last-child{border-right:0}
+.cycle div+div{padding-left:20px}
+.cycle .when{font-size:13px;color:var(--mute)}
+.cycle h3{font-size:22px;font-weight:800;letter-spacing:-.03em;margin:8px 0 10px}
+.cycle p{font-size:15px;line-height:1.75;color:#3d3a34}
+.cycle div::after{content:"→";position:absolute;right:-9px;top:22px;background:var(--paper);font-size:14px;color:var(--mute)}
+.cycle div:last-child::after{display:none}
+.five{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;margin-top:80px}
+.five ol{list-style:none;counter-reset:s}
+.five li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--hair);font-size:18px;font-weight:600;letter-spacing:-.02em}
+.five li::before{content:counter(s,decimal-leading-zero);font-size:13px;font-weight:400;color:var(--mute)}
+.five li small{display:block;grid-column:2;font-size:14px;font-weight:400;color:var(--mute);margin-top:4px}
+.five li.me{color:var(--mute)}
+.five .lbl{font-size:12px;color:var(--mute);margin:18px 0 0}
+/* exam */
+.exam{display:grid;grid-template-columns:1.25fr .75fr;gap:40px}
+.exam figure img{width:100%;display:block;filter:grayscale(1) contrast(1.05)}
+.exam figcaption{font-size:12px;color:var(--mute);margin-top:8px}
+.exam .side{display:flex;flex-direction:column;gap:18px}
+.exam .side img{width:100%;display:block;filter:grayscale(1)}
+.strip{margin-top:64px}
+.strip .bar{display:flex;height:56px;border:1px solid var(--ink)}
+.strip .bar div{border-right:1px solid var(--ink);display:flex;align-items:center;padding:0 10px;font-size:13px;font-weight:600;background:#fff;overflow:hidden;white-space:nowrap}
+.strip .bar div:last-child{border-right:0;background:var(--ink);color:#fff}
+.strip .ticks{position:relative;height:22px;font-size:12px;color:var(--mute)}
+.strip .ticks span{position:absolute;top:6px;transform:translateX(-50%)}
+.strip .leg{display:none;list-style:none;margin-top:10px;font-size:13px;line-height:1.9}.strip .leg b{display:inline-block;width:56px;color:var(--mute);font-weight:500}
+.strip .note{font-size:13px;color:var(--mute);margin-top:12px}
+.pull{margin-top:72px;display:grid;grid-template-columns:140px 1fr;gap:24px}
+.pull q{quotes:none;font-size:clamp(24px,2.8vw,34px);font-weight:300;line-height:1.55;letter-spacing:-.03em}
+.pull q b{font-weight:800;box-shadow:inset 0 -.16em 0 var(--red)}
+.pull cite{display:block;font-style:normal;font-size:14px;color:var(--mute);margin-top:16px}
+.after{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:56px;border-top:1px solid var(--ink)}
+.after div{padding:18px 16px 0 0;font-size:15px;line-height:1.7}
+.after b{display:block;font-size:13px;color:var(--mute);font-weight:400;margin-bottom:6px}
+/* books */
+.books{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:8px}
+.bk{background:#fff;padding:32px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 1px 0 var(--hair)}
+.bk .from{font-size:13px;color:var(--mute)}
+.bk .arrow{font-size:28px;font-weight:200;margin:18px 0}
+.bk h3{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1.3}
+.bk p{font-size:15px;color:#3d3a34;line-height:1.8;margin-top:14px}
+.pile{display:flex;align-items:flex-end;gap:3px;height:90px;margin-top:22px}
+.pile i{display:block;flex:1 1 0;max-width:6px;min-width:2px;background:var(--ink);opacity:.85;height:0;transition:height .6s cubic-bezier(.2,.7,.2,1)}
+.extra{display:grid;grid-template-columns:.7fr 1.3fr;gap:40px;align-items:center;margin-top:64px;padding-top:40px;border-top:1px solid var(--hair)}
+.extra img{width:100%;display:block;box-shadow:0 26px 40px -28px rgba(0,0,0,.45)}
+.extra h3{font-size:24px;font-weight:800;letter-spacing:-.03em}
+.extra p{font-size:15px;line-height:1.85;color:#3d3a34;margin-top:10px}
+/* voices */
+.voices{columns:2;column-gap:28px}
+.v{break-inside:avoid;background:#fff;padding:28px 28px 24px;margin-bottom:28px;box-shadow:0 1px 0 var(--hair)}
+.v p{font-size:18px;line-height:1.75;letter-spacing:-.02em}
+.v span{display:block;font-size:13px;color:var(--mute);margin-top:16px}
+.v.big p{font-size:22px;font-weight:600}
+/* classes */
+table{width:100%;border-collapse:collapse;margin-top:8px}
+th,td{text-align:left;padding:20px 0;border-bottom:1px solid var(--hair);font-size:17px;vertical-align:top}
+th{font-weight:800;width:150px;letter-spacing:-.02em}
+td small{color:var(--mute);font-size:13px;margin-left:6px}
+tr:first-child th,tr:first-child td{border-top:1px solid var(--ink)}
+.cta{display:flex;justify-content:space-between;align-items:end;gap:40px;padding:96px 0;border-top:1px solid var(--ink)}
+.cta h2{max-width:620px}
+.cta a{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-size:18px;font-weight:700;padding:20px 30px;white-space:nowrap}
+.cta a span{color:var(--red)}
+footer{font-size:13px;color:var(--mute);padding:28px 0 60px;border-top:1px solid var(--hair);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+@media (max-width:820px){
+ .wrap{padding:0 22px 0 38px}.margin{left:22px}.pg{left:8px}
+ .hero,.day,.five,.exam,.books,.extra{grid-template-columns:1fr}
+ .hero{padding:36px 0 64px}.sec-h,.dnote,.pull{grid-template-columns:1fr;gap:10px}
+ .cycle{grid-template-columns:1fr 1fr}.cycle div:nth-child(3){padding-left:0}.cycle div::after{display:none}
+ .photos{height:420px}.after{grid-template-columns:1fr 1fr}.voices{columns:1}
+ .strip .bar div{font-size:0;padding:0}.strip .leg{display:block}
+ th{width:96px}th,td{font-size:15px}.cta{flex-direction:column;align-items:flex-start}
+ section{padding:72px 0}
+}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.pile i{transition:none}}
+
+/* v3: motto */
+.motto{padding:120px 0 112px}
+.motto .mk{font-size:13px;color:var(--mute);margin-bottom:28px}
+.motto .m1,.motto .m2{font-size:clamp(40px,7.4vw,104px);line-height:1.12;letter-spacing:-.06em}
+.motto .m1{font-weight:200;color:var(--mute)}
+.motto .m2{font-weight:800}
+.strike{position:relative;white-space:nowrap}
+.strike::after{content:"";position:absolute;left:-3%;right:-3%;top:54%;height:.07em;background:var(--red);border-radius:.05em;transform:scaleX(0) rotate(-2.5deg);transform-origin:left center;transition:transform .9s cubic-bezier(.6,.1,.2,1) .35s}
+.in .strike::after{transform:scaleX(1) rotate(-2.5deg)}
+.motto .lead{margin-top:36px}
+/* v3: student notes */
+.realnotes{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:28px;align-items:center;margin-top:80px}
+.sheet{position:relative;background:#fff;padding:8px;box-shadow:0 1px 0 var(--hair),0 26px 40px -26px rgba(0,0,0,.4)}
+.sheet img{width:100%;display:block}
+.sheet .tp{position:absolute;width:84px;height:22px;background:rgba(230,224,210,.9);top:-10px;left:50%;margin-left:-42px;transform:rotate(-4deg)}
+.r1{transform:rotate(-1.6deg)}.r2{transform:rotate(1.4deg)}.r3{transform:rotate(-.8deg)}.r4{transform:rotate(2deg)}
+.realnotes p{font-size:15px;line-height:1.85;color:#3d3a34}
+.realnotes p small{display:block;font-size:12px;color:var(--mute);margin-top:10px}
+/* v3: friday packet */
+.packet{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
+.rules{list-style:none;counter-reset:r;border-top:1px solid var(--ink)}
+.rules li{counter-increment:r;display:grid;grid-template-columns:44px 1fr;padding:14px 0;border-bottom:1px solid var(--hair);font-size:17px;line-height:1.6;letter-spacing:-.02em}
+.rules li::before{content:counter(r);font-size:28px;font-weight:200;line-height:1;color:var(--mute)}
+.rules li.hot{font-weight:700;font-size:20px}
+.rules li.hot em{font-style:normal;box-shadow:inset 0 -.18em 0 var(--red)}
+.rules-cap{font-size:13px;color:var(--mute);margin-top:14px}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:56px 48px;margin-top:96px;align-items:start}
+.flow figure{margin:0}
+.flow .sheet{padding:6px}
+.flow .n{font-size:12px;color:var(--mute);margin-top:18px}
+.flow h4{font-size:17px;font-weight:800;letter-spacing:-.03em;margin:4px 0 6px}
+.flow p{font-size:13px;line-height:1.7;color:#3d3a34}
+.flow figure:nth-child(3n+2){margin-top:56px}.flow p{font-size:14px}.flow h4{font-size:20px}
+.gl{margin-top:80px;display:grid;grid-template-columns:140px 1fr;gap:24px}
+.gl ol{list-style:none;border-top:1px solid var(--ink)}
+.gl li{display:grid;grid-template-columns:64px 1fr;padding:14px 0;border-bottom:1px solid var(--hair);font-size:17px;line-height:1.65;letter-spacing:-.02em}
+.gl li b{font-weight:800}
+.gl li span b{font-weight:700;box-shadow:inset 0 -.16em 0 rgba(224,36,44,.55)}
+.gl .more{font-size:13px;color:var(--mute);margin-top:12px}
+.vac{margin:0 0 56px;display:grid;grid-template-columns:140px 1fr;gap:24px}
+.vac q{quotes:none;font-size:clamp(24px,2.8vw,34px);font-weight:300;line-height:1.55;letter-spacing:-.03em}
+.vac q b{font-weight:800}
+.vac cite{display:block;font-style:normal;font-size:14px;color:var(--mute);margin-top:14px}
+/* video (v4) */
+.film{padding-top:88px}
+.vid{position:relative;aspect-ratio:16/9;background:#111;cursor:pointer;overflow:hidden;box-shadow:0 1px 0 var(--hair),0 34px 50px -34px rgba(0,0,0,.5)}
+.vid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.vid:hover img{transform:scale(1.015)}
+.vid .play{position:absolute;right:22px;top:22px;display:flex;align-items:center;gap:12px;background:var(--ink);color:#fff;padding:11px 18px 11px 12px;font:600 15px/1 "Pretendard";letter-spacing:-.01em}
+.vid .play i{width:28px;height:28px;border-radius:50%;background:var(--red);position:relative;flex:none}
+.vid .play i::after{content:"";position:absolute;left:11px;top:8px;border-left:9px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.vid:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid.on{cursor:default}
+.vcap{display:grid;grid-template-columns:140px 1fr;gap:24px;margin-top:18px;font-size:14px;line-height:1.8;color:var(--mute)}
+.vcap b{color:var(--ink);font-weight:600}
+.film .vid{margin-left:164px}
+.film .vcap{margin-left:0}
+.dmtv{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center;margin-top:48px}
+.dmtv h4{font-size:22px;font-weight:700;letter-spacing:-.03em;line-height:1.45}
+.dmtv p{font-size:15px;line-height:1.85;color:#3d3a34;margin-top:12px}
+.poster{display:grid;grid-template-columns:300px 1fr;gap:56px;align-items:center;margin-top:64px;padding-top:56px;border-top:1px solid var(--hair)}
+.poster .sheet{background:#fff;padding:10px;box-shadow:0 1px 0 var(--hair),0 26px 40px -26px rgba(0,0,0,.4);transform:rotate(-1.6deg);position:relative}
+.poster .sheet img{width:100%;display:block}
+.poster .sheet .tp{position:absolute;width:90px;height:22px;background:rgba(230,224,210,.9);top:-10px;left:50%;margin-left:-45px;transform:rotate(2deg)}
+.poster h3{font-size:24px;font-weight:700;letter-spacing:-.03em}
+.poster q{display:block;font-size:clamp(26px,3vw,38px);font-weight:800;letter-spacing:-.05em;line-height:1.3;margin:18px 0 16px;quotes:none}
+.poster q span{font-weight:200}
+.poster p{font-size:15px;line-height:1.85;color:#3d3a34;max-width:460px}
+@media (max-width:820px){
+ .film .vid{margin-left:0}
+ .vcap{grid-template-columns:1fr;gap:4px}
+ .dmtv,.poster{grid-template-columns:1fr;gap:24px}
+ .poster .sheet{max-width:300px}
+ .vid .play{right:10px;top:10px;font-size:13px;padding:8px 13px 8px 9px}
+ .vid .play i{width:24px;height:24px}
+ .vid .play i::after{left:9px;top:6px}
+}
+[data-zoom]{cursor:zoom-in}
+.lb{position:fixed;inset:0;background:rgba(20,20,20,.9);display:none;align-items:center;justify-content:center;z-index:30;cursor:zoom-out;padding:28px}
+.lb.on{display:flex}.lb img{max-width:100%;max-height:100%;background:#fff;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.lb span{position:absolute;top:16px;left:20px;color:#fff;font-size:13px}
+.zoomhint{font-size:12px;color:var(--mute);margin-top:18px}
+@media (max-width:820px){
+ .realnotes,.packet{grid-template-columns:1fr}.gl,.vac{grid-template-columns:1fr;gap:10px}
+ .flow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;padding:16px 4px 20px;margin-right:-22px}
+ .flow figure{flex:0 0 62%;scroll-snap-align:start}.flow figure:nth-child(3n+2){margin-top:0}
+ .motto{padding:80px 0}.gl li{grid-template-columns:52px 1fr;font-size:15px}.rules li{font-size:15px}.rules li.hot{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){.strike::after{transition:none;transform:scaleX(1) rotate(-2.5deg)}}
+</style></head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WC6W34DC" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<div class="margin"></div>
+<div class="pg">p. <b id="pgn">1</b> / 48</div>
+<div class="wrap">
+<header><img src="assets/logo_black.svg" alt="대치프라임"><span>장곡관 수학 · 중등·고등</span></header>
+
+<div class="hero">
+ <div>
+  <div class="date">허선영 선생님의 수학 노트 · 2027년 1월 반</div>
+  <h1>오늘 배운 개념은,<br><span class="soft">오늘 끝냅니다.</span></h1>
+  <p class="sub">수업 시간에 이해한 것을 그날 밤 자기 손으로 정리하고, 금요일마다 틀린 문제를 스스로 다시 풀고, 시험 전에는 실제 시험장처럼 한 번 미리 치러 봅니다. 한 장씩 쌓인 노트가 시험 날엔 한 권이 됩니다.</p>
+ </div>
+ <div class="idwrap"><div class="tape"></div><div class="idcard">
+  <img src="assets/hsy_tile.png" alt="허선영 선생님">
+  <b>허선영 선생님</b>
+  <span>대치프라임 장곡관 수학 · 중등·고등<br>이투스북 2027 연간 검토단</span>
+ </div></div>
+</div>
+
+<section class="rv film" id="film">
+ <div class="sec-h"><div class="no">영상<b>1:20</b></div><h2>노트가 쌓이는 일주일을<br><strong>글자로 먼저 보기.</strong></h2></div>
+ <div class="vid" data-yt="7GfKT2mCfjU" role="button" tabindex="0" aria-label="허선영 선생님 쌓이는 수학 영상 재생"><img src="assets/v_typo.jpg" alt="영상 첫 장면, 수업 이후의 공부까지"><span class="play"><i></i>영상 보기 · 1분 20초</span></div>
+ <p class="vcap"><span></span><span><b>자정 인증 개념학습노트 → 주간 테스트 오답학습노트 → DMT.</b> 수업이 끝난 뒤 무엇이 쌓이는지 순서대로 보여 드립니다.</span></p>
+</section>
+
+<section class="rv">
+ <div class="dnote">
+  <div class="sec-h" style="margin:0;display:block"><div class="no">원장이 본<b>00</b></div></div>
+  <div>
+   <blockquote>조용하고 차분합니다. <b>논리적이고, 대단히 꼼꼼합니다.</b></blockquote>
+   <cite>대치프라임 원장 신성호</cite>
+   <div class="words"><span>조용함</span><span>차분함</span><span>논리</span><span>꼼꼼함</span></div>
+   <p class="lead">큰 소리로 끌고 가는 수업이 아닙니다. 아이가 무엇을 이해했고 무엇이 비어 있는지, 그 빈 곳을 어떻게 채우는지를 하루, 일주일, 시험 단위로 나눠 차근차근 확인하는 수업입니다.</p>
+  </div>
+ </div>
+</section>
+
+<section class="rv motto">
+ <p class="mk">허선영 선생님 반의 표어</p>
+ <div class="m1"><span class="strike">풀 수 있는 수학</span> 말고,</div>
+ <div class="m2">설명할 수 있는 수학.</div>
+ <p class="lead">답이 맞았는지보다, 그 답이 왜 나왔는지 자기 말로 쓸 수 있는지를 봅니다. 그래서 숙제는 개념을 다시 쓰는 것이고, 주간 테스트는 모든 문항에 풀이 과정을 씁니다.</p>
+</section>
+
+<section class="rv" id="day">
+ <div class="sec-h"><div class="no">하루<b>01</b></div><h2>수업이 끝난 날, 자정까지<br><strong>개념 한 장.</strong></h2></div>
+ <div class="day">
+  <div>
+   <div class="clock"><b>23:59</b><span>자정 인증 개념학습노트</span></div>
+   <ul class="checks">
+    <li class="done">당일 수업의 핵심 개념 정리</li>
+    <li class="done">반드시 기억해야 할 공식과 성질 기록</li>
+    <li class="done">중요 모의고사 문항과 핵심 풀이 정리</li>
+    <li>사진으로 인증 · 선생님 확인</li>
+   </ul>
+   <div class="why"><b>왜 문제 풀이가 아니라 개념일까요.</b><br>수학의 출발점은 정확한 개념 이해이기 때문입니다. 답을 옮겨 적으면 끝나는 숙제 대신, 그날 배운 내용을 스스로 다시 써 보는 숙제를 냅니다. 2시간 30분 수업을 마친 아이에게 양으로 부담을 주지 않고, '오늘도 스스로 정리했다'는 작은 성취를 매일 쌓게 합니다. 선생님이 가장 중요하게 여기는 말은 <b>자기효능감</b>입니다.</div>
+   <div class="spec"><div><b>48쪽</b>한 권</div><div><b>7mm</b>줄 간격</div><div><b>스프링 없음</b>펼쳐 쓰기 편하게</div></div>
+  </div>
+  <div class="photos">
+   <img class="a" src="assets/cover_concept.jpg" alt="자정 인증 개념학습노트 표지">
+   <img class="b" src="assets/inner_concept.jpg" alt="개념학습노트 속지">
+   <p>허선영 선생님이 직접 만든 노트 · 초·중·고 모든 반이 씁니다</p>
+  </div>
+ </div>
+ <div class="pull" style="margin-top:88px">
+  <div></div>
+  <div><q>저는 아이들이 학원에 와서 수업에 참여하는 것만으로도 <b>반은 성공했다고</b> 생각합니다.</q>
+  <cite>허선영 선생님, 인증 숙제를 개념 정리로 바꾸자며 원장에게 보낸 메일(2026.11.26)에서</cite>
+  <p class="lead" style="font-size:16px">7시 30분 수업을 마치면 집에 도착하는 시간이 밤 10시를 넘습니다. 그 아이들에게 자정까지 문제를 더 풀게 하는 대신, 교재를 보며 그날 배운 개념을 정리하게 했습니다. 아이들과 먼저 이야기를 나눠 보고 정한 방식입니다.</p></div>
+ </div>
+ <div class="realnotes">
+  <div class="sheet r1"><div class="tp"></div><img src="assets/sc_note2.jpg" alt="학생 수학 노트 스캔, 확인 도장" data-zoom></div>
+  <div class="sheet r2"><div class="tp"></div><img src="assets/sc_note1.jpg" alt="학생 수학 노트 스캔, 빨간 펜 동그라미" data-zoom></div>
+  <p><b style="font-size:18px">선생님 수업 자료 폴더 속 노트들.</b><br>허선영 선생님의 수업 자료 폴더에는 아이들 노트와 시험지 스캔본이 날짜별로 쌓여 있습니다. 파란 '확인' 도장, 다시 푼 식 둘레의 빨간 동그라미, 형광펜으로 칠한 낱말이 그대로 남아 있습니다.<small>2026년 5월 학생 노트 스캔 · 이름 없는 쪽만 골랐습니다 · 누르면 크게 보입니다</small></p>
+ </div>
+</section>
+
+<section class="rv" id="week">
+ <div class="sec-h"><div class="no">일주일<b>02</b></div><h2>금요일엔 시험,<br><strong>해설은 바로 주지 않습니다.</strong></h2></div>
+ <p class="lead" style="margin:-20px 0 40px">선생님의 풀이를 이해하는 것과 학생이 스스로 문제를 해결하는 것은 다릅니다. 그래서 시험 직후 풀이를 먼저 보여 주지 않고, 교과서와 문제집을 뒤져 부족한 개념을 직접 찾아보는 시간을 충분히 줍니다.</p>
+ <div class="cycle">
+  <div><div class="when">금요일</div><h3>주간 테스트</h3><p>응시와 채점. 틀린 문제를 오답노트에 옮기고, 관련 개념을 정리해 스스로 다시 풉니다.</p></div>
+  <div><div class="when">다음 수업</div><h3>오답노트 확인</h3><p>오답노트를 내고 확인받습니다. 많이 틀린 문제는 함께 해설하고, 수업 뒤 재시험.</p></div>
+  <div><div class="when">그다음 수업</div><h3>재재시험</h3><p>재시험을 통과하지 못한 문제는 한 번 더. 화·목반은 화요일 재시험, 목요일 재재시험.</p></div>
+  <div><div class="when">주말</div><h3>빈칸 채우기</h3><p>금요일에 빠진 학생은 주말에 응시하고, 밀린 숙제와 인증 과제를 자습으로 마칩니다.</p></div>
+ </div>
+ <p style="font-size:13px;color:var(--mute);margin-top:14px">주간 테스트는 서술형 답을 문장으로 쓰게 해 개념을 정말 이해했는지 확인합니다.</p>
+ <div class="five">
+  <div><h2 style="font-size:30px">오답학습<br><strong>5단계</strong></h2><p class="lead" style="font-size:16px">설명을 듣는 오답학습에서, 스스로 해결하는 오답학습으로. 앞의 세 단계는 학생이, 뒤의 두 단계는 선생님이 맡습니다.</p></div>
+  <ol>
+   <li>틀린 문제와 조건 확인</li>
+   <li>필요한 개념과 공식 정리</li>
+   <li>충분히 고민하고 스스로 다시 풀기</li>
+   <li class="me">수업 시간 핵심 풀이 · 공통 오답 피드백<small>여기서부터 선생님</small></li>
+   <li class="me">교사 확인과 보완 · 추가 지도</li>
+  </ol>
+ </div>
+</section>
+
+<section class="rv" id="packet">
+ <div class="sec-h"><div class="no">금요일 시험지<b>03</b></div><h2>시험지 한 묶음, 표지에<br><strong>규칙 일곱 줄.</strong></h2></div>
+ <div class="packet">
+  <div class="sheet r3"><div class="tp"></div><img src="assets/sc_cover_pass.jpg" alt="주간 테스트 표지, 빨간 펜 Pass와 확인 도장" data-zoom></div>
+  <div>
+   <ol class="rules">
+    <li>본 테스트는 이번 주 수업 내용을 기반으로 한 평가입니다.</li>
+    <li>모든 답안은 지정된 답안지에 작성해야 합니다.</li>
+    <li class="hot"><span>서술형 문항은 <em>풀이 과정과 개념 설명을 반드시 포함</em>하여 작성하십시오.</span></li>
+    <li class="hot"><span>과정이 불분명한 경우 <em>감점 또는 0점</em> 처리될 수 있습니다.</span></li>
+    <li>답안 작성 시 맞춤법·기호·표현의 명확성도 평가에 반영됩니다.</li>
+    <li>시험 중 질문은 받지 않으며, 개인별 독립적으로 진행합니다.</li>
+    <li>시험 종료 후 답안지를 정리하여 즉시 제출하십시오.</li>
+   </ol>
+   <p class="rules-cap">표지 문구 그대로 · 맨 아래 칸에서 주말 보강 시간과 요일을 직접 고릅니다. 채점이 끝나면 표지에 빨간 펜으로 Pass 또는 fail, 그리고 '확인' 도장.</p>
+  </div>
+ </div>
+ <div class="flow">
+  <figure><div class="sheet r1"><img src="assets/sc_rp1.jpg" alt="인출 연습지, 빨간 체크" data-zoom></div><div class="n">01</div><h4>인출 연습</h4><p>RETRIEVAL PRACTICE. 배운 개념과 공식을 빈 표에 스스로 꺼내 씁니다.</p></figure>
+  <figure><div class="sheet r2"><img src="assets/sc_redpen.jpg" alt="문제지 위 풀이와 첨삭" data-zoom></div><div class="n">02</div><h4>문제 10개</h4><p>문제지 여백이 풀이로 가득 찹니다. 색이 다른 펜은 다시 푼 흔적.</p></figure>
+  <figure><div class="sheet r3"><img src="assets/sc_guide.jpg" alt="풀이 작성 가이드라인" data-zoom></div><div class="n">03</div><h4>풀이 가이드라인</h4><p>문항마다 '무엇을 써야 하는지'를 미리 적어 줍니다.</p></figure>
+  <figure><div class="sheet r4"><img src="assets/sc_solution.jpg" alt="풀이 답안지" data-zoom></div><div class="n">04</div><h4>풀이 답안지</h4><p>답만이 아니라 식과 이유를 문장으로.</p></figure>
+  <figure><div class="sheet r1"><img src="assets/sc_omr.jpg" alt="정답 기록지 채점" data-zoom></div><div class="n">05</div><h4>채점</h4><p>한 문항씩 빨간 동그라미. 틀린 번호는 오답학습노트로.</p></figure>
+  <figure><div class="sheet r2"><img src="assets/sc_rp2.jpg" alt="다시 채운 인출 연습지" data-zoom></div><div class="n">06</div><h4>다시 채운 표</h4><p>틀렸던 칸을 다시 씁니다.</p></figure>
+ </div>
+ <p class="zoomhint">2026년 8월, 중학교 1학년 한 학생의 주간 테스트 한 묶음(26쪽) 중 · 학생 이름은 지웠습니다 · 누르면 크게 보입니다</p>
+ <div class="gl">
+  <div class="sec-h" style="margin:0;display:block"><div class="no">가이드라인에서</div></div>
+  <div><ol>
+   <li><b>1번</b><span>문제의 문장을 문자와 식으로 정확하게 나타내고, <b>사용한 문자와 단위를 빠짐없이</b> 작성하시오.</span></li>
+   <li><b>4번</b><span>거듭제곱과 유리수의 계산 과정을 생략하지 말고, <b>부호에 주의하여 식을 순서대로</b> 작성하시오.</span></li>
+   <li><b>5번</b><span>거리, 속력, 시간 사이의 관계를 이용하여 문제의 상황에 맞는 방정식을 고르고, <b>그 식을 선택한 이유</b>를 작성하시오.</span></li>
+   <li><b>8번</b><span>최대공약수와 최소공배수 사이의 관계를 <b>이용했다는 것을 풀이에 쓰고</b>, 최소공배수를 구하는 계산 과정을 작성하시오.</span></li>
+  </ol><p class="more">「주간 테스트 풀이 작성 가이드라인 중1」 원문에서 네 줄. 시험마다 문항 수만큼 이런 줄이 붙습니다.</p></div>
+ </div>
+</section>
+
+<section class="rv" id="exam">
+ <div class="sec-h"><div class="no">시험 전<b>04</b></div><h2>기말 전에, 실제 시험장처럼<br><strong>DMT 한 번.</strong></h2></div>
+ <div class="exam">
+  <figure><img src="assets/dmt_room_bw.jpg" alt="DMT 실전 모의고사 시험장"><figcaption>2026.12.6 장곡고 1학년 DMT(Daechi Mock Test) · 얼굴은 가렸습니다</figcaption></figure>
+  <div class="side">
+   <img src="assets/dmt_seats.jpg" alt="좌석 배치표">
+   <p style="font-size:15px;line-height:1.8;color:#3d3a34">좌석 배치표대로 들어가 자리마다 놓인 좌석 카드를 확인하고, 학교와 같은 크기의 시험지와 OMR, 서논술형 답안지로 시간을 재고 칩니다. 연필과 지우개, 컴퓨터용 사인펜도 시험장처럼 준비합니다.</p>
+  </div>
+ </div>
+ <div class="dmtv">
+  <div class="vid" data-yt="C42biJigOhA" role="button" tabindex="0" aria-label="장곡고 1학년 DMT 영상 재생"><img src="assets/v_dmt.jpg" alt="DMT 영상 첫 장면, 기말 전에 실전 한 번"><span class="play"><i></i>DMT 30초</span></div>
+  <div><h4>입실부터 시간 재기까지,<br>그날 시험장을 30초로.</h4><p>좌석 배치표대로 앉고, 학교와 같은 시험지로 시간을 재고 풉니다. 영상 속 학생 얼굴은 모두 가렸습니다.</p></div>
+ </div>
+ <div class="strip">
+  <p style="font-size:14px;font-weight:700;margin-bottom:12px">중등 45분 시험, 선생님이 미리 나눠 주는 시간 계획 <span style="font-weight:400;color:var(--mute)">(24문항 예시)</span></p>
+  <div class="bar">
+   <div style="width:22.2%">0–10 객관식 8번까지</div><div style="width:22.2%">10–20 16번까지</div><div style="width:11.1%">20–25 객관식 끝</div><div style="width:17.8%">25–33 서술형</div><div style="width:22.2%">33–43 별표 문항·검토</div><div style="width:4.5%">마킹</div>
+  </div>
+  <div class="ticks"><span style="left:0">0분</span><span style="left:22.2%">10</span><span style="left:44.4%">20</span><span style="left:55.5%">25</span><span style="left:73.3%">33</span><span style="left:95.5%">43</span><span style="left:100%">45</span></div>
+  <ul class="leg"><li><b>0–10</b>객관식 8번까지</li><li><b>10–20</b>16번까지</li><li><b>20–25</b>객관식 끝</li><li><b>25–33</b>서술형</li><li><b>33–43</b>별표 문항·검토</li><li><b>43–45</b>마킹·최종 대조</li></ul>
+  <p class="note">시험이 끝나면 10분·20분·30분·40분 시점에 적어 둔 관찰 메모로 한 명씩 이야기합니다. 점수보다 먼저.</p>
+ </div>
+ <div class="pull">
+  <div></div>
+  <div><q>시간을 관리하면서 시험을 보는 것과 <b>시간에 쫓기면서 시험을 보는 것은</b> 분명히 다르거든요.</q>
+  <cite>허선영 선생님, 원장에게 보낸 DMT 보고에서</cite></div>
+ </div>
+ <div class="after">
+  <div><b>시험 직후</b>한 명씩 개별 피드백</div>
+  <div><b>그다음</b>시험지 피드백과 원본 배부</div>
+  <div><b>집에서</b>오답노트 작성</div>
+  <div><b>학부모님께</b>시험 관찰·분석 리포트</div>
+ </div>
+</section>
+
+<section class="rv" id="books">
+ <div class="sec-h"><div class="no">시험 날<b>05</b></div><h2>한 장씩 쌓은 것이<br><strong>두 권의 내신 대비서가 됩니다.</strong></h2></div>
+ <div class="books">
+  <div class="bk"><div><div class="from">매일 · 자정 인증 개념학습노트</div><div class="arrow">↓</div><h3>나만의 단원별<br>개념 요약노트</h3><p>시험 기간에 급하게 정리하지 않아도, 단원마다 내 손으로 쓴 정리가 이미 있습니다.</p></div><div class="pile" data-n="48"></div></div>
+  <div class="bk"><div><div class="from">매주 · 주간 테스트 오답학습노트</div><div class="arrow">↓</div><h3>나만의 취약 유형<br>오답노트</h3><p>내가 어디서 자주 틀리는지, 무엇으로 다시 풀었는지가 한 권에 모입니다.</p></div><div class="pile" data-n="20"></div></div>
+ </div>
+ <div class="poster">
+  <div class="sheet"><div class="tp"></div><img src="assets/poster_a3.jpg" alt="허선영 선생님 A3 포스터, 배운 날 한 장씩 시험 날엔 한 권으로" data-zoom></div>
+  <div><h3>학원 벽에 붙는 문장</h3>
+  <q>배운 날, 한 장씩.<br><span>시험 날엔,</span> 한 권으로.</q>
+  <p>이 페이지가 길게 풀어 쓴 이야기를 A3 한 장에 담았습니다. 자정 인증 개념학습노트, 주간 테스트 오답학습노트, DMT 실전 모의고사. 세 가지가 한 권으로 모입니다.</p></div>
+ </div>
+ <div class="extra">
+  <img src="assets/cover_dp.jpg" alt="DP NOTE 표지">
+  <div><h3>다음 노트도 준비 중입니다</h3><p>허선영 선생님이 설계한 풀이노트 'DP NOTE'. 선생님과 함께한 모든 학습 과정과 결과물이 일회성으로 끝나지 않고 차곡차곡 쌓이도록, 노트의 종류를 하나씩 늘려 가고 있습니다.</p><p style="font-size:13px;color:var(--mute)">이투스북 2027 연간 검토단에 선정되어, 2027년 교재 검토에도 참여합니다.</p></div>
+ </div>
+</section>
+
+<section class="rv" id="voices">
+ <div class="sec-h"><div class="no">학부모님<b>06</b></div><h2>리포트를 받은 날,<br><strong>보내 주신 답장.</strong></h2></div>
+ <div class="voices">
+  <div class="v big"><p>“세심하게 신경 써 주시는 학원과 선생님께 감사드려요. 이런 관리 처음이라 감동입니다.”</p><span>중1 학부모님 · 시험 관찰 리포트를 받고</span></div>
+  <div class="v"><p>“제가 걱정했던 부분을 정확하게 파악하고 피드백 주셔서 감사합니다. 늘 최선을 다하시는 모습에 감동받고 있습니다.”</p><span>중2 학부모님 · DMT 개별 피드백을 받고</span></div>
+  <div class="v"><p>“평소에 선생님께서 신경 많이 써 주셔서 감사합니다. 방학 때 특강도 좋았고, 수업 시간 휴대폰 반납도 좋고, 아이와 관련해서 섬세하게 체크해 주시는 것도 감사합니다.”</p><span>학부모님 · 수업 의견을 여쭌 메시지에 답하며</span></div>
+  <div class="v"><p>“피드백을 받으시고 감격스럽고 감동적이었다고 하셨습니다. 손목시계도 꼭 사 주시겠다고요.”</p><span>중2 학부모님 반응 · 선생님 보고에서 옮김</span></div>
+ </div>
+</section>
+
+<section class="rv" id="classes">
+ <div class="sec-h"><div class="no">반과 시간<b>07</b></div><h2>2027 장곡관 수학 · <strong>허선영 선생님 반</strong></h2></div>
+ <div class="vac">
+  <div></div>
+  <div><q>진도를 빨리 끝내는 것이 아니라, <b>이해하지 못한 채 다음 단원으로 넘어가는 일이 없도록.</b></q>
+  <cite>허선영 선생님, 중2 여름방학 연강 안내문에서</cite></div>
+ </div>
+ <table>
+  <tr><th>예비중2</th><td>월·금 17:00–19:30</td></tr>
+  <tr><th>예비중3</th><td>화·목 17:00–19:30</td></tr>
+  <tr><th>예비고1</th><td>수 17:00 · 금 19:30<small>신설</small></td></tr>
+  <tr><th>예비고2</th><td>월·수 / 화·목 19:30–22:00</td></tr>
+ </table>
+ <p style="font-size:13px;color:var(--mute);margin-top:14px">1월부터 · 수업 밖에서는 주간 테스트(금), 프라임 내비 플래너 확인, 시험 기간 주말 자습이 함께 돌아갑니다.</p>
+</section>
+
+<div class="cta rv">
+ <h2>노트 한 권을 직접 넘겨 보시고<br><strong>상담을 받아 보세요.</strong></h2>
+ <a href="tel:03180424950">장곡관 상담 <span>●</span> 031.8042.4950</a>
+</div>
+<footer><span>대치프라임 · 학생의 교육과 미래를 디자인합니다</span><span>장곡관 · 경기 시흥시 장곡1로 11 4층</span></footer>
+</div>
+<div class="lb" id="lb"><span>닫기 ✕</span><img alt=""></div>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
+ e.target.querySelectorAll('.pile').forEach(p=>{if(p.dataset.done)return;p.dataset.done=1;const n=+p.dataset.n;
+  for(let i=0;i<n;i++){const b=document.createElement('i');p.appendChild(b);setTimeout(()=>b.style.height=(30+((i*37)%60))+'%',40*i)}})}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const lb=document.getElementById('lb');document.querySelectorAll('[data-zoom]').forEach(i=>i.onclick=()=>{lb.querySelector('img').src=i.src;lb.querySelector('img').alt=i.alt;lb.classList.add('on')});
+lb.onclick=()=>lb.classList.remove('on');addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+document.querySelectorAll('[data-yt]').forEach(v=>{const go=()=>{if(v.classList.contains('on'))return;const id=v.dataset.yt;
+ if(location.protocol==='file:'){open('https://youtu.be/'+id,'_blank');return}
+ v.classList.add('on');v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1" title="'+v.getAttribute('aria-label')+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'};
+ v.onclick=go;v.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
+const pg=document.getElementById('pgn');
+addEventListener('scroll',()=>{const m=document.documentElement.scrollHeight-innerHeight;pg.textContent=Math.max(1,Math.round(scrollY/m*47)+1)},{passive:true});
+</script>
+</body></html>
