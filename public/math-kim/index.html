@@ -1,9 +1,12 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>김재원 선생님 · 대치프라임 장곡관 수학</title>
-<meta name="description" content="외우기 전에, 깨닫게 하는 수학. 12월 21일(월) 수업 시작 · 상담 031-8042-4950">
+<meta name="description" content="외우기 전에, 깨닫게 하는 수학. 대치프라임 장곡관 김재원 선생님 — 중1부터 고3까지 가르쳐 온 7년, 실제 수업 장면으로 보여 드립니다.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="대치프라임학원">
-<meta property="og:title" content="김재원 선생님 · 대치프라임 장곡관 수학"><meta property="og:description" content="외우기 전에, 깨닫게 하는 수학. 12월 21일(월) 수업 시작 · 상담 031-8042-4950">
+<meta property="og:title" content="김재원 선생님 · 대치프라임 장곡관 수학"><meta property="og:description" content="외우기 전에, 깨닫게 하는 수학. 12월 21일(월) 개강 · 학년별 실제 수업 영상 · 2027 시간표">
 <meta property="og:url" content="https://dcprime.co.kr/math-kim/"><meta property="og:image" content="https://dcprime.co.kr/math-kim/og.jpg">
 <link rel="canonical" href="https://dcprime.co.kr/math-kim/"><link rel="icon" type="image/png" href="/favicon-circle.png">
 <!-- 방문자 분석: src/components/Gtm.astro와 같은 GTM·GA4 -->
@@ -14,127 +17,438 @@ window.gtag=function(){window.dataLayer.push(arguments);};gtag('js',new Date());
 </script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-:root{--ink:#0B0B0B;--mute:#77776f;--line:#dcdcd6;--side:#ecebe6;--red:#E0242C}
+:root{
+  --board:#111613; --board2:#171d1a; --chalk:#EEEDE6; --chalk2:#B9BDB6; --dim:#7E8680;
+  --paper:#F3F2EC; --ink:#0E100F; --mute:#6E716C; --line:#D9D8D0; --red:#E0242C;
+  --wrap:1120px;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Pretendard",sans-serif;color:var(--ink);background:#fafaf8;word-break:keep-all}
-.chk{display:inline-block;background:#FFE14D;color:#111;font-size:11px;font-weight:600;padding:2px 7px;border-radius:3px;vertical-align:middle;margin-left:6px}
-.draft{position:fixed;top:12px;right:12px;z-index:20;background:#FFE14D;font:600 12px/1.4 "Pretendard";padding:6px 10px;border-radius:4px}
-.layout{display:grid;grid-template-columns:420px 1fr;min-height:100vh}
-aside{position:sticky;top:0;height:100vh;background:var(--side);display:flex;flex-direction:column;justify-content:space-between;padding:32px 36px;overflow:hidden}
-aside .logo{height:28px}
-aside .photo{margin:0 -36px;flex:1;display:flex;align-items:flex-end;justify-content:center;min-height:0}
-aside .photo img{max-width:100%;max-height:100%;object-fit:contain}
-aside .id{border-top:1px solid var(--ink);padding-top:18px}
-aside .id b{font-size:30px;letter-spacing:-.03em}
-aside .id b span{font-weight:200;margin-left:6px}
-aside .id p{margin-top:8px;font-size:14px;line-height:1.7;color:#4a4a46}
-main{padding:72px 8vw 160px}
-.kicker{font-size:13px;color:var(--mute);letter-spacing:.08em}
-h1{margin-top:18px;font-size:clamp(40px,4.6vw,64px);font-weight:200;line-height:1.2;letter-spacing:-.04em}
-h1 strong{font-weight:800}
-.lead{margin-top:22px;font-size:18px;line-height:1.8;color:#3a3a36;max-width:640px}
-.chat{margin-top:72px;display:flex;flex-direction:column;gap:28px;max-width:760px}
-.ask{align-self:flex-start;font-size:15px;color:var(--mute);border:1px solid var(--line);background:#fff;padding:12px 18px;border-radius:18px 18px 18px 4px}
-.say{align-self:flex-end;max-width:620px;background:var(--ink);color:#f4f4f1;padding:22px 26px;border-radius:22px 22px 4px 22px;font-size:20px;line-height:1.65;letter-spacing:-.015em}
-.say small{display:block;font-size:12px;color:#8b8b87;margin-top:10px}
-.say.dir{background:#fff;color:var(--ink);border:1px solid var(--ink)}
-.say.dir small{color:var(--mute)}
-h2{margin-top:120px;font-size:clamp(28px,3vw,40px);font-weight:300;letter-spacing:-.03em}
-h2 strong{font-weight:800}
-.facts{margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
-.facts div{padding:22px 18px 22px 0;border-bottom:1px solid var(--line)}
-.facts b{display:block;font-size:17px}.facts p{margin-top:8px;font-size:14px;color:#4a4a46;line-height:1.7}
-.classes{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
-.cl{border:1px solid var(--ink);border-radius:999px;padding:12px 20px;font-size:16px;background:#fff}
-.cl b{margin-right:8px}.cl small{color:var(--mute);margin-left:6px}
-.cl.soon{border-style:dashed;color:var(--mute)}
-.steps{margin-top:28px;counter-reset:s;border-top:1px solid var(--ink)}
-.steps li{list-style:none;display:grid;grid-template-columns:56px 200px 1fr;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.steps li:before{counter-increment:s;content:counter(s);font-size:28px;font-weight:100}
-.steps b{font-size:17px}.steps span{font-size:15px;color:#4a4a46}
-.slots{margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.slot{border:1px dashed #b5b5ad;border-radius:12px;min-height:160px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;color:var(--mute);font-size:14px}
-.slot b{color:var(--ink);font-size:16px}
-.bar{position:fixed;left:420px;right:0;bottom:0;background:rgba(250,250,248,.96);border-top:1px solid var(--ink);padding:16px 8vw;display:flex;justify-content:space-between;align-items:center;gap:16px}
-.bar p{font-size:14px;color:#3a3a36}.bar p b{color:var(--ink)}
-.bar a{background:var(--red);color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:14px 26px;border-radius:999px;white-space:nowrap}
-.steps li.ph{grid-template-columns:56px 200px 1fr 120px}
-.quotes{margin-top:28px;display:flex;flex-direction:column;gap:18px;max-width:760px}
-.quotes blockquote{border-left:3px solid var(--red);padding:6px 0 6px 22px;font-size:clamp(20px,2.2vw,26px);font-weight:600;line-height:1.55;letter-spacing:-.025em}
-.steps li img{width:120px;height:84px;object-fit:cover;border-radius:8px;align-self:center}
-.room{margin-top:28px;border-radius:12px;overflow:hidden;position:relative}
-.room img{width:100%;height:340px;object-fit:cover;object-position:center 55%;display:block}
-.room p{position:absolute;left:0;right:0;bottom:0;margin:0;padding:40px 20px 16px;color:#fff;font-size:15px;background:linear-gradient(transparent,rgba(0,0,0,.65))}
-@media(max-width:900px){.steps li.ph{grid-template-columns:48px 1fr 96px}.steps li.ph span{grid-column:2}.steps li img{width:96px;height:72px;grid-row:1/3;grid-column:3}}
-@media(max-width:900px){.layout{grid-template-columns:1fr}aside{position:relative;height:auto}aside .photo{height:360px}.bar{left:0}.facts,.slots{grid-template-columns:1fr}.steps li{grid-template-columns:48px 1fr}.steps span{grid-column:2}}
-/* 홈페이지 반영 시 수정: 휴대폰 하단 바 주소 줄바꿈 */
-@media(max-width:600px){.bar{padding:12px 18px}.bar .ad{display:none}.bar a{padding:12px 20px;font-size:15px}}
-</style></head><body>
+html{scroll-behavior:smooth}
+body{font-family:"Pretendard",-apple-system,sans-serif;color:var(--ink);background:var(--paper);word-break:keep-all;-webkit-font-smoothing:antialiased;padding-bottom:76px}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 22px}
+.dark{background:var(--board);color:var(--chalk)}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--mute)}
+.dark .eyebrow{color:var(--dim)}
+h2{font-size:clamp(30px,5.2vw,52px);font-weight:300;letter-spacing:-.04em;line-height:1.18;margin-top:12px}
+h2 b{font-weight:800}
+.sec{padding:96px 0}
+@media(min-width:900px){.sec{padding:140px 0}}
+
+/* ── 상단 */
+.top{position:absolute;left:0;right:0;top:0;z-index:5}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:68px}
+.top img{height:24px}
+.top a{font-size:14px;color:var(--chalk2);text-decoration:none}
+
+/* ── 첫 화면 (아르데코는 여기만) */
+.hero{position:relative;overflow:hidden;padding-top:68px}
+.hero .grid{display:grid;grid-template-columns:1fr;align-items:end}
+.hero .txt{position:relative;z-index:2;padding:48px 0 8px}
+.hero h1{font-size:clamp(42px,11vw,92px);font-weight:200;letter-spacing:-.05em;line-height:1.1;margin-top:18px}
+.hero h1 b{font-weight:800;position:relative;white-space:nowrap}
+.hero h1 svg.u{position:absolute;left:-2%;bottom:-.12em;width:104%;height:.32em;overflow:visible}
+.hero .lead{margin-top:26px;font-size:17px;line-height:1.8;color:var(--chalk2);max-width:520px}
+.chips{margin-top:30px;display:flex;flex-wrap:wrap;gap:8px}
+.chips a{text-decoration:none;font-size:14px;font-weight:600;border:1px solid #3a423d;border-radius:999px;padding:9px 15px;color:var(--chalk)}
+.chips a:hover{border-color:var(--chalk)}
+.hero .pic{position:relative;align-self:end;justify-self:center;width:min(78%,340px)}
+@media(min-width:900px){.hero .pic{width:150%;max-width:640px;justify-self:end;margin-right:-8%}}
+.hero .pic img{position:relative;z-index:1;width:100%;height:auto;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.deco{position:absolute;inset:auto 0 0 0;height:100%;z-index:0;pointer-events:none}
+@media(min-width:900px){
+  .hero .grid{grid-template-columns:1.35fr .65fr;gap:24px;min-height:min(92vh,880px)}
+  .hero h1{font-size:clamp(56px,5.6vw,84px)}
+  .hero h1 .ln{white-space:nowrap}
+  .hero .txt{padding:0 0 120px}
+}
+
+/* ── 한 줄 영상 카드 */
+.film{padding:0 0 96px}
+.film .frame{position:relative;padding:14px;border:1px solid #39413c}
+.film .frame:before,.film .frame:after{content:"";position:absolute;width:44px;height:44px;border:1px solid var(--chalk2)}
+.film .frame:before{left:-1px;top:-1px;border-right:0;border-bottom:0;box-shadow:-7px -7px 0 -6px var(--chalk2)}
+.film .frame:after{right:-1px;bottom:-1px;border-left:0;border-top:0;box-shadow:7px 7px 0 -6px var(--chalk2)}
+.film .box{position:relative;aspect-ratio:16/9;background:#000;cursor:pointer;overflow:hidden}
+.film .box img{width:100%;height:100%;object-fit:cover;opacity:.82;transition:opacity .2s}
+.film .box:hover img{opacity:1}
+.film .box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:rgba(14,16,15,.72);border:1px solid var(--chalk);display:grid;place-items:center}
+.play:after{content:"";margin-left:6px;border-left:20px solid var(--chalk);border-top:12px solid transparent;border-bottom:12px solid transparent}
+.film .cap{display:flex;justify-content:space-between;gap:16px;margin-top:16px;font-size:14px;color:var(--dim)}
+.film .cap b{color:var(--chalk);font-weight:700}
+
+/* ── 경력 */
+.career .head{display:grid;gap:28px}
+.big7{font-size:clamp(150px,30vw,300px);font-weight:800;letter-spacing:-.07em;line-height:.8}
+.big7 small{font-size:.24em;font-weight:300;letter-spacing:-.03em;margin-left:.08em}
+.career .say{font-size:clamp(20px,2.6vw,26px);font-weight:300;line-height:1.55;letter-spacing:-.02em;max-width:520px}
+.career .say b{font-weight:700}
+@media(min-width:900px){.career .head{grid-template-columns:auto 1fr;align-items:end;gap:64px}}
+.ruler{margin-top:64px;border-top:1px solid var(--ink)}
+.ruler .row{display:grid;grid-template-columns:1fr;gap:12px;padding:20px 0;border-bottom:1px solid var(--line)}
+.ruler .who b{font-size:18px;font-weight:700}
+.ruler .who p{font-size:14px;color:var(--mute);margin-top:4px;line-height:1.6}
+.cells{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.cells i{font-style:normal;font-size:12px;font-weight:600;text-align:center;padding:9px 0;border-radius:4px;background:#E6E5DE;color:#A9AAA3}
+.cells i.on{background:var(--ink);color:var(--paper)}
+.cells i.now{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.ruler .row.base{grid-template-columns:1fr}
+@media(min-width:760px){.ruler .row{grid-template-columns:280px 1fr;align-items:center;gap:28px}}
+.ruler .note{font-size:13px;color:var(--mute);margin-top:14px}
+.dirq{margin-top:88px;display:grid;gap:18px;max-width:860px}
+.dirq blockquote{font-size:clamp(24px,3.6vw,38px);font-weight:700;letter-spacing:-.035em;line-height:1.42}
+.dirq p{font-size:15px;color:var(--mute)}
+.dirq p b{color:var(--ink)}
+
+/* ── 한 줄로 잇는 수학 (중계 판서는 여기만) */
+.chain .intro{max-width:620px}
+.chain .intro p{margin-top:20px;font-size:17px;line-height:1.8;color:var(--chalk2)}
+.nodes{position:relative;margin-top:72px}
+.nodes:before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:#2f3833}
+.node{position:relative;padding-left:44px;margin-bottom:84px}
+.node:last-child{margin-bottom:0}
+.node .dot{position:absolute;left:3px;top:4px;width:18px;height:18px;border-radius:50%;background:var(--board);border:2px solid var(--chalk)}
+.node .g{font-size:14px;font-weight:700;color:var(--dim);letter-spacing:.02em}
+.node h3{margin-top:10px;font-size:clamp(26px,4vw,40px);font-weight:800;letter-spacing:-.04em;line-height:1.25}
+.node .body{display:grid;gap:26px;margin-top:24px}
+.node q{quotes:none;display:block;font-size:clamp(18px,2.2vw,22px);line-height:1.8;color:var(--chalk);font-weight:400;letter-spacing:-.015em}
+.node q:before{content:"“";color:var(--dim)} .node q:after{content:"”";color:var(--dim)}
+.mark{position:relative;white-space:nowrap}
+.mark svg{position:absolute;left:-10%;top:-30%;width:120%;height:160%;overflow:visible;pointer-events:none}
+.mark path{fill:none;stroke:var(--chalk);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420}
+.node.in .mark path{transition:stroke-dashoffset .7s cubic-bezier(.3,.6,.2,1) .25s;stroke-dashoffset:0}
+.node .src{margin-top:14px;font-size:13px;color:var(--dim)}
+.node .full{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-size:15px;font-weight:600;text-decoration:none;border-bottom:1px solid #4a534d;padding-bottom:4px}
+.node .full:hover{border-color:var(--chalk)}
+.reel{position:relative;width:min(100%,300px);aspect-ratio:9/16;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px #2c3430}
+.reel video{width:100%;height:100%;object-fit:cover}
+.reel .tag{position:absolute;left:10px;top:10px;font-size:11px;font-weight:700;background:rgba(14,16,15,.75);padding:4px 8px;border-radius:4px;color:var(--chalk)}
+@media(min-width:900px){
+  .nodes:before{left:15px}
+  .node{padding-left:72px}
+  .node .dot{left:7px}
+  .node .body{grid-template-columns:1fr 300px;gap:56px;align-items:start}
+}
+.bridge{margin:-48px 0 36px 44px;font-size:13px;color:var(--dim)}
+@media(min-width:900px){.bridge{margin-left:72px}}
+
+/* ── 수업 이야기 */
+.talk .cols{display:grid;gap:48px}
+@media(min-width:900px){.talk .cols{grid-template-columns:340px 1fr;gap:80px}.talk .side{position:sticky;top:40px;align-self:start}}
+.talk .side p{margin-top:18px;font-size:16px;line-height:1.8;color:var(--mute)}
+.qa{display:flex;flex-direction:column;gap:22px}
+.qa .q{align-self:flex-start;font-size:15px;color:var(--mute);border:1px solid var(--line);background:#fff;padding:11px 17px;border-radius:18px 18px 18px 4px}
+.qa .a{align-self:flex-end;max-width:600px;background:var(--ink);color:var(--paper);padding:20px 24px;border-radius:22px 22px 4px 22px;font-size:18px;line-height:1.7;letter-spacing:-.015em}
+
+/* ── 자주 하는 말 */
+.motto{position:relative;color:var(--chalk);overflow:hidden;background:var(--board)}
+.motto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.28)}
+.motto .wrap{position:relative;padding-top:120px;padding-bottom:120px}
+.motto blockquote{margin-top:26px;font-size:clamp(28px,4.6vw,54px);font-weight:200;letter-spacing:-.045em;line-height:1.35}
+.motto blockquote b{font-weight:800}
+.motto .two{margin-top:40px;font-size:clamp(20px,2.6vw,28px);font-weight:600;letter-spacing:-.03em}
+
+/* ── 시간표 */
+.tt{margin-top:48px;border-top:1px solid var(--ink)}
+.tt .r{display:grid;grid-template-columns:72px repeat(3,1fr);border-bottom:1px solid var(--line)}
+.tt .r>*{padding:16px 8px}
+.tt .h{font-size:12px;font-weight:600;color:var(--mute)}
+.tt .d{font-size:16px;font-weight:800;align-self:center}
+.tt .c{border-left:1px solid var(--line)}
+.tt .c b{display:block;font-size:clamp(15px,2vw,19px);font-weight:800;letter-spacing:-.02em}
+.tt .c span{display:block;margin-top:6px;font-size:12px;color:var(--mute)}
+.tt .c.empty{background:repeating-linear-gradient(135deg,transparent 0 7px,#E6E5DE 7px 8px)}
+.tt-note{margin-top:16px;font-size:14px;color:var(--mute);line-height:1.7}
+.list{margin-top:36px;display:grid;gap:10px}
+.list div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.list b{font-size:18px}.list span{font-size:15px;color:var(--mute);text-align:right}
+@media(min-width:760px){.list{display:none}}
+@media(max-width:759px){.tt{display:none}}
+
+/* ── 4단계 */
+.steps{margin-top:48px;display:grid;gap:0;border-top:1px solid var(--ink)}
+.steps div{display:grid;grid-template-columns:56px 1fr;gap:4px 12px;padding:22px 0;border-bottom:1px solid var(--line)}
+.steps i{font-style:normal;font-size:30px;font-weight:100;grid-row:span 2;line-height:1}
+.steps b{font-size:18px}.steps p{font-size:15px;color:var(--mute);line-height:1.7}
+@media(min-width:900px){.steps{grid-template-columns:repeat(4,1fr)}.steps div{grid-template-columns:1fr;padding:24px 20px 24px 0;border-bottom:0}.steps i{grid-row:auto;margin-bottom:14px}}
+
+/* ── 끝 */
+.end .room{margin-top:40px;border-radius:12px;overflow:hidden;position:relative}
+.end .room img{width:100%;height:clamp(220px,34vw,420px);object-fit:cover;object-position:center 55%;filter:grayscale(1)}
+.end .addr{margin-top:28px;display:grid;gap:6px;font-size:16px;line-height:1.7}
+.end .addr b{font-size:20px}
+footer{padding:36px 0 40px;font-size:12px;color:var(--mute)}
+footer img{height:20px;margin-bottom:14px}
+
+/* ── 상담 바 */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(17,22,19,.96);backdrop-filter:blur(8px);color:var(--chalk);border-top:1px solid #2b332e}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;height:76px}
+.bar p{font-size:13px;color:var(--chalk2);line-height:1.5}
+.bar p b{color:var(--chalk);font-size:15px}
+.bar a{flex:none;background:var(--red);color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:14px 22px;border-radius:999px}
+@media(max-width:420px){.bar p span{display:none}}
+
+/* 등장 */
+.rise{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.rise.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .rise{opacity:1;transform:none;transition:none}
+  .mark path,.hero svg.u path,.deco *{transition:none!important;stroke-dashoffset:0!important}
+}
+</style>
+</head>
+<body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WC6W34DC" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<div class="layout">
-<aside>
-  <img class="logo" src="assets/logo_black.svg" alt="대치프라임">
-  <div class="photo"><img src="assets/cover_cutout.png" alt="김재원 선생님"></div>
-  <div class="id"><b>김재원<span>선생님</span></b><p>대치프라임 장곡관 수학 (중등·예비고1·2)<br>수학교육과 졸업 · 수학 강의 7년</p></div>
-</aside>
-<main>
-  <div class="kicker">장곡관 수학 · 12월 21일(월) 수업 시작</div>
-  <h1>외우기 전에,<br><strong>깨닫게 하는 수학.</strong></h1>
-  <p class="lead">“암기보다 먼저 깨달음과 이해를 바탕으로, 스스로의 성취를 만들어 가는 수학 수업.” 선생님이 직접 쓴 수업 소개입니다. 12월 9일, 처음 만나 나눈 이야기를 옮깁니다.</p>
 
-  <div class="chat">
-    <div class="ask">선생님의 가장 큰 장점은요?</div>
-    <div class="say">제 가장 큰 장점은 밝은 에너지라고 생각합니다.</div>
-    <div class="ask">설명할 때 무엇을 가장 고민하세요?</div>
-    <div class="say">어떤 비유와 예시를 들어야 아이들이 알아들을지 계속 고민합니다. 어려운 수학적 표현을 쉽게 풀어서 설명하려 노력합니다.</div>
-    <div class="ask">수업은 어떻게 진행되나요?</div>
-    <div class="say">개념을 설명한 뒤에는 책에 적힌 내용을 그냥 읽고 외우게 하지 않습니다. 아이들이 자기만의 표현으로 공책에 직접 적게 합니다. 자기 방식으로 정리한 내용이 더 오래 기억에 남거든요.</div>
-    <div class="ask">시험을 본 뒤에는요?</div>
-    <div class="say">시험지와 오답노트에는 꼭 코멘트로 피드백을 드립니다. 빠짐없이 하는 일입니다.</div>
-    <div class="ask">원장님은 이 선생님을 어떻게 보셨어요?</div>
-    <div class="say dir">중학교 2학년에게 미적분을 쉽게 설명할 수 있는 사람이 얼마나 될까요. 이 선생님은 책에 있는 그대로 말하지 않습니다. 아이 눈높이에 맞게 풀어 줍니다.<small>원장 신성호</small></div>
-    <div class="ask">테스트에서는 무엇을 보세요?</div>
-    <div class="say">테스트에서는 아이들 풀이를 꼭 보고 싶습니다. 어디서 막히는지 풀이를 보면 보이거든요.</div>
-    <div class="ask">아이들은 언제 가장 기뻐하나요?</div>
-    <div class="say">‘열심히 하면 너도 해낼 수 있다’는 자신감을 얻었을 때, 아이들이 정말 기뻐합니다.</div>
-    <div class="ask">학생들에게 꼭 하고 싶은 말이 있다면요?</div>
-    <div class="say">누군가 해냈다면, 여러분도 반드시 해낼 수 있습니다. 곁에서 있는 힘껏 돕겠습니다. 함께 힘내 봅시다.</div>
+<header class="top dark" style="background:transparent">
+  <div class="wrap">
+    <img src="assets/logo_white.svg" alt="대치프라임">
+    <a href="tel:03180424950">장곡관 031.8042.4950</a>
   </div>
+</header>
 
-  <h2>선생님이 <strong>자주 하는 말</strong></h2>
-  <div class="quotes">
-    <blockquote>결과는 연습에서 얻어 내는 것이고,<br>실전은 이미 이룬 결과를 가지러 가는 것뿐이다.</blockquote>
-    <blockquote>스스로를 믿는 힘이 가장 중요하다.</blockquote>
+<!-- 1. 첫 화면 -->
+<section class="hero dark">
+  <svg class="deco" viewBox="0 0 1200 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    <g stroke="#2a322d" stroke-width="1" fill="none" id="rays"></g>
+    <g stroke="#38403b" stroke-width="1" fill="none">
+      <path d="M760 900 V430 a200 200 0 0 1 400 0 V900"/>
+      <path d="M740 900 V430 a220 220 0 0 1 440 0 V900"/>
+      <path d="M720 900 V440 h-10 v-20 h-10"/>
+      <path d="M1200 900 V440 h10 v-20 h10"/>
+    </g>
+  </svg>
+  <div class="wrap grid">
+    <div class="txt">
+      <div class="eyebrow">대치프라임 장곡관 · 수학 김재원 선생님 · 12월 21일(월) 개강</div>
+      <h1><span class="ln">외우기 전에,</span><br><span class="ln"><b>깨닫게<svg class="u" viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 18 C 70 8, 150 26, 296 12" fill="none" stroke="#EEEDE6" stroke-width="5" stroke-linecap="round" stroke-dasharray="320" stroke-dashoffset="320" id="ul"/></svg></b> 하는 수학.</span></h1>
+      <p class="lead">“암기보다 먼저 깨달음과 이해를 바탕으로, 스스로의 성취를 만들어 가는 수학 수업.” 선생님이 직접 쓴 수업 소개입니다.</p>
+      <nav class="chips" aria-label="반 바로가기">
+        <a href="#time">예비중1</a><a href="#time">예비중3</a><a href="#time">예비고1</a><a href="#time">예비고2</a>
+      </nav>
+    </div>
+    <div class="pic"><img src="assets/cover.webp" alt="김재원 선생님" width="900" height="880"></div>
   </div>
+</section>
 
-  <h2>가르쳐 온 <strong>7년</strong></h2>
-  <div class="facts">
-    <div><b>수학교육과 졸업</b><p>수학을 ‘가르치는 법’을 배웠습니다.</p></div>
-    <div><b>평촌 파인만학원 4년</b><p>중1~중3 현행·내신, 고1~고3까지</p></div>
-    <div><b>한뜻학원</b><p>중2~고1 수업</p></div>
+<section class="film dark">
+  <div class="wrap">
+    <div class="frame rise">
+      <div class="box" id="film" role="button" tabindex="0" aria-label="한 줄로 잇는 수학 영상 재생">
+        <img src="assets/film_poster.jpg" alt="한 줄로 잇는 수학 영상 첫 화면" loading="lazy">
+        <span class="play"></span>
+      </div>
+    </div>
+    <div class="cap"><span><b>한 줄로 잇는 수학</b> · 중1부터 고2까지, 실제 수업 장면 1분</span><span>소리를 켜고 보세요</span></div>
   </div>
+</section>
 
-  <h2>12월 21일(월) <strong>시작하는 반</strong></h2>
-  <div class="classes">
-    <span class="cl"><b>예비중1</b>월·수 오후 5:00–7:30<small>신설</small></span>
-    <span class="cl"><b>예비중3</b>화·목 오후 5:00–7:30</span>
-    <span class="cl"><b>예비고1</b>화·목 오후 7:30–10:00<small>신설</small></span>
-    <span class="cl"><b>예비고2</b>월·수 오후 7:30–10:00</span>
-    <span class="cl soon"><b>예비고1 공통수학 시작반</b>1월 개설 예정</span>
+<!-- 2. 경력 -->
+<section class="sec career">
+  <div class="wrap">
+    <div class="eyebrow">가르쳐 온 시간</div>
+    <div class="head rise">
+      <div class="big7">7<small>년</small></div>
+      <p class="say">수학교육과를 졸업하고 7년 동안 수학을 가르쳤습니다. <b>중1부터 고3까지</b>, 모든 학년의 교실에 서 봤습니다.</p>
+    </div>
+
+    <div class="ruler rise" aria-label="학년별 강의 경력">
+      <div class="row">
+        <div class="who"><b>평촌 파인만학원 · 4년</b><p>중1~중3 현행·내신, 고1~고3</p></div>
+        <div class="cells"><i class="on">중1</i><i class="on">중2</i><i class="on">중3</i><i class="on">고1</i><i class="on">고2</i><i class="on">고3</i></div>
+      </div>
+      <div class="row">
+        <div class="who"><b>한뜻학원</b><p>중2~고1 수업</p></div>
+        <div class="cells"><i>중1</i><i class="on">중2</i><i class="on">중3</i><i class="on">고1</i><i>고2</i><i>고3</i></div>
+      </div>
+      <div class="row">
+        <div class="who"><b>대치프라임 장곡관 · 지금</b><p>예비중1 · 예비중3 · 예비고1 · 예비고2</p></div>
+        <div class="cells"><i class="now">중1</i><i>중2</i><i class="now">중3</i><i class="now">고1</i><i class="now">고2</i><i>고3</i></div>
+      </div>
+      <p class="note">수학교육과 졸업 · 수학 강의 7년</p>
+    </div>
+
+    <div class="dirq rise">
+      <blockquote>“중학교 2학년에게 미적분을 쉽게 설명할 수 있는 사람이 얼마나 될까요. 이 선생님은 책에 있는 그대로 말하지 않습니다.”</blockquote>
+      <p><b>원장 신성호</b></p>
+    </div>
   </div>
-  <p class="lead" style="font-size:16px">“저희는 늘 한 발씩만 앞서 가자는 쪽입니다.” — 원장 신성호</p>
+</section>
 
-  <h2>배운 날, <strong>그날 끝냅니다</strong></h2>
-  <ol class="steps">
-    <li><b>당일 과제 인증</b><span>그날 배운 내용은 그날 과제로 마치고 인증합니다.</span></li>
-    <li><b>테스트</b><span>주간 테스트와 자체 중간·기말 평가로 학습을 수치로 확인합니다.</span></li>
-    <li><b>스캔 리포트 발송</b><span>채점한 결과를 스캔 리포트로 학부모님께 보내 드립니다.</span></li>
-    <li><b>주말 상주 튜터 클리닉</b><span>주말에도 튜터가 상주해 막힌 문제를 함께 풉니다.</span></li>
-  </ol>
+<!-- 3. 한 줄로 잇는 수학 -->
+<section class="sec chain dark" id="chain">
+  <div class="wrap">
+    <div class="intro">
+      <div class="eyebrow">실제 수업에서</div>
+      <h2>앞 학년에서 배운 것을<br><b>다음 학년으로 잇습니다.</b></h2>
+      <p>학년마다 한 장면씩, 선생님이 실제 수업에서 한 말을 그대로 옮겼습니다. 영상을 누르면 그 장면이, 아래 링크를 누르면 수업 전체가 나옵니다.</p>
+    </div>
 
-  <h2>수업 <strong>장면</strong></h2>
-  <div class="room"><img src="assets/bw_board.jpg" alt="대치프라임 강의실"><p>대치프라임 강의실 · 12월 21일부터 김재원 선생님 수업이 열립니다</p></div>
-</main>
-</div>
-<div class="bar"><p><b>대치프라임 장곡관</b><span class="ad"> · 시흥시 장곡1로 11 4층</span> · <span style="white-space:nowrap">031.8042.4950</span></p><a href="tel:03180424950">상담 전화하기</a></div>
-</body></html>
+    <div class="nodes">
+      <article class="node">
+        <span class="dot"></span>
+        <div class="g">중1 · 소인수분해</div>
+        <h3>비워 둔 칸, 스스로 찾게</h3>
+        <div class="body">
+          <div>
+            <q>선생님이 케이스 3번을 만들어 놓고 비워 놨어요. 여기에 어떤 친구가 들어갈지 여러분이 한 번 <span class="mark">눈치를 채 볼까?<svg viewBox="0 0 120 40" preserveAspectRatio="none"><path d="M8 22 C 6 6, 104 2, 114 18 C 120 34, 20 40, 6 26 C 2 18, 20 8, 40 7"/></svg></span></q>
+            <p class="src">소수, 합성수 다음 칸을 일부러 비워 두고 1이 들어갈 자리를 학생이 먼저 찾게 합니다.</p>
+            <a class="full" href="https://youtu.be/ntH4qyCkPUY" target="_blank" rel="noopener">중1 수업 전체 보기 ↗</a>
+          </div>
+          <div class="reel"><video src="assets/reel_j1.mp4" poster="assets/reel_j1.jpg" controls playsinline preload="none"></video></div>
+        </div>
+      </article>
+
+      <article class="node">
+        <span class="dot"></span>
+        <div class="g">중2 · 유리수와 순환소수</div>
+        <h3>중1에서 배운 수부터</h3>
+        <div class="body">
+          <div>
+            <q>여러분이 중1 때 배운 숫자의 체계를 떠올려 볼까요? … 얘네들을 통틀어서 부르는 단위를 하나 만들자. 그 친구가 바로 <span class="mark">유리수<svg viewBox="0 0 120 40" preserveAspectRatio="none"><path d="M8 22 C 6 6, 104 2, 114 18 C 120 34, 20 40, 6 26 C 2 18, 20 8, 40 7"/></svg></span>가 됩니다.</q>
+            <p class="src">새 단원을 중1 때 배운 정수와 소수·분수에서 시작합니다.</p>
+            <a class="full" href="https://youtu.be/5EF3tezXz2k" target="_blank" rel="noopener">중2 수업 전체 보기 ↗</a>
+          </div>
+          <div class="reel"><video src="assets/reel_j2.mp4" poster="assets/reel_j2.jpg" controls playsinline preload="none"></video></div>
+        </div>
+      </article>
+
+      <article class="node">
+        <span class="dot"></span>
+        <div class="g">중3 · 제곱근</div>
+        <h3>없으면, 기호를 만든다</h3>
+        <div class="body">
+          <div>
+            <q>진짜 없어. 알겠지? 진짜 없어. … 수학적 <span class="mark">기호<svg viewBox="0 0 120 40" preserveAspectRatio="none"><path d="M8 22 C 6 6, 104 2, 114 18 C 120 34, 20 40, 6 26 C 2 18, 20 8, 40 7"/></svg></span>를 써서 어거지로 만들어냅니다.</q>
+            <p class="src">제곱해서 5가 되는 수를 찾지 못하는 순간에서 루트 기호를 꺼냅니다.</p>
+            <a class="full" href="https://youtu.be/UsdToGrg3dU" target="_blank" rel="noopener">중3 수업 전체 보기 ↗</a>
+          </div>
+          <div class="reel"><video src="assets/reel_j3.mp4" poster="assets/reel_j3.jpg" controls playsinline preload="none"></video></div>
+        </div>
+      </article>
+
+      <article class="node">
+        <span class="dot"></span>
+        <div class="g">고2 · n제곱근</div>
+        <h3>계산으로도, 그래프로도</h3>
+        <div class="body">
+          <div>
+            <q>그래프를 그려서 더 쉽게 확인하는 것도 괜찮으나, <span class="mark">둘 다<svg viewBox="0 0 120 40" preserveAspectRatio="none"><path d="M8 22 C 6 6, 104 2, 114 18 C 120 34, 20 40, 6 26 C 2 18, 20 8, 40 7"/></svg></span> 할 줄 아는 게 가장 베스트다.</q>
+            <p class="src">중3 때 배운 ‘제곱근은 2개’에서 출발해 3제곱근이 몇 개인지 묻습니다.</p>
+            <a class="full" href="https://youtu.be/joT1dJMMkTw" target="_blank" rel="noopener">고2 수업 전체 보기 ↗</a>
+          </div>
+          <div class="reel"><video src="assets/reel_g2.mp4" poster="assets/reel_g2.jpg" controls playsinline preload="none"></video></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 4. 수업 이야기 -->
+<section class="sec talk">
+  <div class="wrap cols">
+    <div class="side">
+      <div class="eyebrow">처음 만나 나눈 이야기</div>
+      <h2>수업은<br><b>이렇게 합니다</b></h2>
+      <p>12월 9일, 선생님과 나눈 이야기를 그대로 옮겼습니다.</p>
+    </div>
+    <div class="qa">
+      <div class="q">선생님의 가장 큰 장점은요?</div>
+      <div class="a">제 가장 큰 장점은 밝은 에너지라고 생각합니다.</div>
+      <div class="q">설명할 때 무엇을 가장 고민하세요?</div>
+      <div class="a">어떤 비유와 예시를 들어야 아이들이 알아들을지 계속 고민합니다. 어려운 수학적 표현을 쉽게 풀어서 설명하려 노력합니다.</div>
+      <div class="q">수업은 어떻게 진행되나요?</div>
+      <div class="a">개념을 설명한 뒤에는 책에 적힌 내용을 그냥 읽고 외우게 하지 않습니다. 아이들이 자기만의 표현으로 공책에 직접 적게 합니다. 자기 방식으로 정리한 내용이 더 오래 기억에 남거든요.</div>
+      <div class="q">시험을 본 뒤에는요?</div>
+      <div class="a">시험지와 오답노트에는 꼭 코멘트로 피드백을 드립니다. 빠짐없이 하는 일입니다.</div>
+      <div class="q">테스트에서는 무엇을 보세요?</div>
+      <div class="a">테스트에서는 아이들 풀이를 꼭 보고 싶습니다. 어디서 막히는지 풀이를 보면 보이거든요.</div>
+      <div class="q">아이들은 언제 가장 기뻐하나요?</div>
+      <div class="a">‘열심히 하면 너도 해낼 수 있다’는 자신감을 얻었을 때, 아이들이 정말 기뻐합니다.</div>
+      <div class="q">학생들에게 꼭 하고 싶은 말이 있다면요?</div>
+      <div class="a">누군가 해냈다면, 여러분도 반드시 해낼 수 있습니다. 곁에서 있는 힘껏 돕겠습니다. 함께 힘내 봅시다.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. 자주 하는 말 -->
+<section class="motto">
+  <img src="assets/board.jpg" alt="">
+  <div class="wrap">
+    <div class="eyebrow" style="color:#9aa39e">선생님이 자주 하는 말</div>
+    <blockquote class="rise">결과는 연습에서 얻어 내는 것이고,<br><b>실전은 이미 이룬 결과를 가지러 가는 것뿐이다.</b></blockquote>
+    <p class="two rise">스스로를 믿는 힘이 가장 중요하다.</p>
+  </div>
+</section>
+
+<!-- 6. 시간표 -->
+<section class="sec" id="time">
+  <div class="wrap">
+    <div class="eyebrow">2027 시간표 · 12월 21일(월) 개강 · 장곡관 6호</div>
+    <h2>김재원 선생님<br><b>반 시간표</b></h2>
+
+    <div class="tt rise" role="table" aria-label="김재원 선생님 반 시간표">
+      <div class="r" role="row"><span class="h"></span><span class="h c">오후 3:00 – 5:00</span><span class="h c">오후 5:00 – 7:30</span><span class="h c">오후 7:30 – 10:00</span></div>
+      <div class="r" role="row"><span class="d">월·수</span><span class="c"><b>예비중1</b><span>6호</span></span><span class="c"><b>예비고1</b><span>6호</span></span><span class="c"><b>예비고2</b><span>6호</span></span></div>
+      <div class="r" role="row"><span class="d">화·목</span><span class="c empty"></span><span class="c"><b>예비중3</b><span>6호</span></span><span class="c"><b>예비고1</b><span>6호</span></span></div>
+    </div>
+    <div class="list">
+      <div><b>예비중1</b><span>월·수 오후 3:00–5:00</span></div>
+      <div><b>예비중3</b><span>화·목 오후 5:00–7:30</span></div>
+      <div><b>예비고1</b><span>월·수 오후 5:00–7:30</span></div>
+      <div><b>예비고1</b><span>화·목 오후 7:30–10:00</span></div>
+      <div><b>예비고2</b><span>월·수 오후 7:30–10:00</span></div>
+    </div>
+    <p class="tt-note">모든 반은 12월 21일(월)에 시작하고, 장곡관 6호 강의실에서 수업합니다. 예비고1은 월·수, 화·목 두 반 중 편한 시간을 고르시면 됩니다.</p>
+  </div>
+</section>
+
+<!-- 7. 4단계 관리 -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow">대치프라임 4단계 관리</div>
+    <h2>배운 날, <b>그날 끝냅니다</b></h2>
+    <div class="steps rise">
+      <div><i>1</i><b>당일 과제 인증</b><p>그날 배운 내용은 그날 과제로 마치고 인증합니다.</p></div>
+      <div><i>2</i><b>테스트</b><p>주간 테스트와 자체 중간·기말 평가로 학습을 수치로 확인합니다.</p></div>
+      <div><i>3</i><b>스캔 리포트 발송</b><p>채점한 결과를 스캔 리포트로 학부모님께 보내 드립니다.</p></div>
+      <div><i>4</i><b>주말 상주 튜터 클리닉</b><p>주말에도 튜터가 상주해 막힌 문제를 함께 풉니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. 끝 -->
+<section class="sec end" style="padding-top:0">
+  <div class="wrap">
+    <div class="room"><img src="assets/board.jpg" alt="대치프라임 강의실" loading="lazy"></div>
+    <div class="addr">
+      <b>대치프라임 장곡관</b>
+      <span>경기 시흥시 장곡1로 11 4층</span>
+      <span>상담 <a href="tel:03180424950">031.8042.4950</a> · <a href="https://dcprime.co.kr">dcprime.co.kr</a></span>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><img src="assets/logo_black.svg" alt="대치프라임"><br>대치프라임 | 학생의 교육과 미래를 디자인합니다</div></footer>
+
+<div class="bar"><div class="wrap">
+  <p><b>김재원 선생님 수학</b><br><span>장곡관 · 시흥시 장곡1로 11 4층</span></p>
+  <a href="tel:03180424950">상담 전화하기</a>
+</div></div>
+
+<script>
+// 아르데코 빛살 (첫 화면 사진 뒤)
+(function(){var g=document.getElementById('rays'),cx=960,cy=430,s='';for(var i=0;i<=18;i++){var a=Math.PI+i*Math.PI/18;s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+Math.cos(a)*900).toFixed(1)+'" y2="'+(cy+Math.sin(a)*900).toFixed(1)+'"/>';}g.innerHTML=s;})();
+// 첫 화면 밑줄
+requestAnimationFrame(function(){var u=document.getElementById('ul');u.style.transition='stroke-dashoffset .9s cubic-bezier(.3,.6,.2,1) .5s';u.style.strokeDashoffset=0;});
+// 한 줄 영상: 누르면 유튜브
+(function(){var b=document.getElementById('film');function go(){if(b.dataset.on)return;b.dataset.on=1;b.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/byqYrfLORNA?autoplay=1&rel=0&playsinline=1" title="한 줄로 잇는 수학" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';}b.addEventListener('click',go);b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});})();
+// 영상 하나만 재생
+document.querySelectorAll('.reel video').forEach(function(v){v.addEventListener('play',function(){document.querySelectorAll('.reel video').forEach(function(o){if(o!==v)o.pause();});});});
+// 보일 때 켜기
+(function(){var els=document.querySelectorAll('.rise,.node');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -12% 0px'});els.forEach(function(e){io.observe(e)});})();
+</script>
+</body>
+</html>
