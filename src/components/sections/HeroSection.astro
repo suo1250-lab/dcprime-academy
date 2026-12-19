@@ -8,12 +8,12 @@
   </div>
 
   <!-- 이전/다음 버튼 -->
-  <button id="hero-prev" class="absolute left-4 top-1/2 -translate-y-1/2 z-20 bg-black/30 hover:bg-black/50 text-white rounded-full w-10 h-10 flex items-center justify-center transition-colors" aria-label="이전">
+  <button id="hero-prev" class="absolute left-[calc(50%-var(--dots-half,28px)-48px)] bottom-1 md:left-4 md:bottom-auto md:top-1/2 md:-translate-y-1/2 z-20 bg-black/30 hover:bg-black/50 text-white rounded-full w-10 h-10 flex items-center justify-center transition-colors" aria-label="이전">
     <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
       <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
     </svg>
   </button>
-  <button id="hero-next" class="absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-black/30 hover:bg-black/50 text-white rounded-full w-10 h-10 flex items-center justify-center transition-colors" aria-label="다음">
+  <button id="hero-next" class="absolute right-[calc(50%-var(--dots-half,28px)-48px)] bottom-1 md:right-4 md:bottom-auto md:top-1/2 md:-translate-y-1/2 z-20 bg-black/30 hover:bg-black/50 text-white rounded-full w-10 h-10 flex items-center justify-center transition-colors" aria-label="다음">
     <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
       <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
     </svg>
@@ -99,6 +99,8 @@
     wrapper.style.position = 'relative';
 
     // 점 인디케이터
+    // 휴대폰에서 화살표를 점 줄 바로 옆에 두기 위한 점 줄 너비의 절반 (점 8px + 간격 8px)
+    dotsEl.parentElement!.style.setProperty('--dots-half', `${slides.length * 8 - 4}px`);
     dotsEl.innerHTML = slides.map((_, i) =>
       `<button class="hero-dot w-2 h-2 rounded-full transition-colors ${i === 0 ? 'bg-white' : 'bg-white/40'}" data-idx="${i}" aria-label="${i + 1}번 슬라이드"></button>`
     ).join('');
