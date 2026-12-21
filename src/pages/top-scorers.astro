@@ -1,5 +1,6 @@
 ---
 import Layout from '../components/layout/Layout.astro';
+import TopScorersRecord2026_2 from '../components/TopScorersRecord2026_2.astro';
 ---
 
 <Layout title="성적우수자 - 대치프라임" description="대치프라임 성적우수자 명단입니다.">
@@ -11,6 +12,14 @@ import Layout from '../components/layout/Layout.astro';
 
     <div class="container mx-auto px-4 py-8 max-w-3xl">
       <div id="tab-area" class="grid grid-cols-3 sm:grid-cols-6 border border-gray-200 rounded-sm overflow-hidden mb-10"></div>
+    </div>
+
+    <!-- 학기 전용 블록: data-special 값(연도-학기)과 같은 탭을 열 때만 보인다. 아래 DB 명단은 그대로 이어서 나온다 -->
+    <div class="ts-special hidden mb-10" data-special="2026-2학기">
+      <TopScorersRecord2026_2 />
+    </div>
+
+    <div class="container mx-auto px-4 pb-8 max-w-3xl">
 
       <div id="loading" class="text-center py-24 text-gray-400 text-sm">불러오는 중...</div>
       <div id="empty-msg" class="hidden text-center py-24 text-gray-400 text-sm">등록된 성적우수자가 없습니다.</div>
@@ -101,6 +110,15 @@ import Layout from '../components/layout/Layout.astro';
     nameArea.classList.add('hidden');
     emptyMsg.classList.add('hidden');
 
+    // 전용 블록이 있는 학기는 블록을 보여 주고, DB 명단이 없어도 "없습니다" 문구는 띄우지 않는다
+    let hasSpecial = false;
+    document.querySelectorAll<HTMLElement>('.ts-special').forEach(el => {
+      const on = el.dataset.special === key;
+      el.classList.toggle('hidden', !on);
+      if (on) hasSpecial = true;
+    });
+    emptyMsg.dataset.suppress = hasSpecial ? '1' : '';
+
     if (cache[key]) {
       render(cache[key]);
       return;
@@ -120,7 +138,7 @@ import Layout from '../components/layout/Layout.astro';
     loading.classList.add('hidden');
 
     if (error || !data || data.length === 0) {
-      emptyMsg.classList.remove('hidden');
+      if (!emptyMsg.dataset.suppress) emptyMsg.classList.remove('hidden');
       return;
     }
 
@@ -137,7 +155,7 @@ import Layout from '../components/layout/Layout.astro';
     const names = data.filter(d => d.type === 'text' && d.name);
 
     if (photos.length === 0 && names.length === 0) {
-      emptyMsg.classList.remove('hidden');
+      if (!emptyMsg.dataset.suppress) emptyMsg.classList.remove('hidden');
       return;
     }
 
@@ -221,7 +239,11 @@ import Layout from '../components/layout/Layout.astro';
       });
     });
 
-    loadTab(tabList[0].year, tabList[0].semester);
+    // 주소 끝 #2026-2 처럼 "연도-학기숫자"를 붙이면 그 탭으로 바로 연다 (메인 배너 바로가기용)
+    const m = location.hash.match(/^#(\d{4})-([12])$/);
+    const target = m ? [...tabs].find(t => t.dataset.year === m[1] && t.dataset.semester === `${m[2]}학기`) : undefined;
+    if (target) target.click();
+    else loadTab(tabList[0].year, tabList[0].semester);
   }
 
   async function init() {
