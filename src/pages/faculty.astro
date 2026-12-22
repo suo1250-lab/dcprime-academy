@@ -153,11 +153,12 @@ const divisions = ['임원진', '데스크와 튜터', '초등부', '중등부',
       const color = subjectColors[label] ?? 'text-gray-500';
       return `
         <div class="bg-gray-50 rounded-xl overflow-hidden hover:shadow-md transition-shadow">
-          <div class="relative aspect-[3/4] bg-gray-200">
+          <div class="relative aspect-[4/5] bg-[#1c1c1e]">
             <img
               src="${esc(f.image_url || '')}"
               alt="${esc(f.name)}"
-              class="w-full h-full object-cover object-top"
+              width="720" height="900" loading="lazy" decoding="async"
+              class="w-full h-full object-cover object-center"
               onerror="this.src='/images/faculty-placeholder-1.jpg'"
             />
             <div class="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
@@ -192,7 +193,7 @@ const divisions = ['임원진', '데스크와 튜터', '초등부', '중등부',
             return `
               <div class="flex gap-4 p-5 rounded-xl border border-gray-200 bg-white">
                 <div class="shrink-0 w-14 h-14 rounded-full overflow-hidden bg-brand-light text-brand-dark flex items-center justify-center text-lg font-bold">${f.image_url
-                  ? `<img src="${esc(f.image_url)}" alt="${esc(f.name)}" class="w-full h-full object-cover object-top" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(String(f.name ?? '').charAt(0))}'))" />`
+                  ? `<img src="${esc(f.image_url)}" alt="${esc(f.name)}" class="w-full h-full object-cover object-[50%_22%]" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(String(f.name ?? '').charAt(0))}'))" />`
                   : esc(String(f.name ?? '').charAt(0))}</div>
                 <div class="min-w-0 flex-1">
                   <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
