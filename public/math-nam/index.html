@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>남기림 선생님 수학 · 대치프라임 능곡관</title>
-<meta name="description" content="공식보다 원리를 먼저 짚는 수학 — 대치프라임 능곡관 남기림 선생님, 초6·중1·중2, 12월 14일(월)부터. 상담 031-313-0979">
+<meta name="description" content="공식보다 원리를 먼저 짚는 수학 — 대치프라임 능곡관 남기림 선생님, 초6·중1·중2, 상담 031-313-0979">
 <meta property="og:type" content="website"><meta property="og:site_name" content="대치프라임학원">
-<meta property="og:title" content="남기림 선생님 수학 · 대치프라임 능곡관"><meta property="og:description" content="공식보다 원리를 먼저 짚는 수학 · 초6·중1·중2 · 12월 14일(월)부터">
+<meta property="og:title" content="남기림 선생님 수학 · 대치프라임 능곡관"><meta property="og:description" content="공식보다 원리를 먼저 짚는 수학 · 실제 수업 영상 · 초6·중1·중2">
 <meta property="og:url" content="https://dcprime.co.kr/math-nam/"><meta property="og:image" content="https://dcprime.co.kr/math-nam/media/intro.jpg">
 <link rel="canonical" href="https://dcprime.co.kr/math-nam/"><link rel="icon" type="image/png" href="/favicon-circle.png">
 <!-- 방문자 분석: src/components/Gtm.astro와 같은 GTM·GA4 -->
@@ -141,10 +141,92 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
  .steps{grid-template-columns:1fr}.pb{padding-bottom:0}.end .port{margin-top:20px}
  .port{max-width:360px;margin:40px auto 0}.waves{margin-top:-110px}.waves svg{height:170px}
  .call{left:16px;right:16px;text-align:center}footer{padding-bottom:90px}}
-/* 홈페이지 반영 시 수정: 휴대폰에서 단어 중간 줄바꿈, 끝 화면 물결과 하단 바 사이에 생기던 빈 띠 */
-.nw{white-space:nowrap}
-@media(max-width:700px){.pn.end{padding-bottom:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ln,.fd,.name img,.tt .r,.steps div{opacity:1!important;transform:none!important}.tri *,.run *{stroke-dashoffset:0!important;opacity:1!important}.port .sun{opacity:1!important;transform:none!important}}
+
+/* ===== v3 입체 보완 ===== */
+.chk{background:#FFE14D;color:#1e2869;font-size:13px;font-weight:800;padding:2px 8px;border-radius:4px;margin-left:8px;white-space:nowrap}
+.draft{position:fixed;left:22px;bottom:22px;z-index:31;background:#FFE14D;color:#1e2869;font-weight:800;font-size:13px;padding:8px 12px;border-radius:8px}
+/* 실제 수업: 기울어진 화면 + 이날의 카드 */
+.cls{display:grid;grid-template-columns:1.55fr 1fr;gap:56px;align-items:center;margin-top:56px}
+.stage{perspective:1400px}
+.screen{position:relative;border-radius:16px;background:#111;transform:rotateX(16deg) rotateY(-10deg) scale(.94);transform-origin:50% 60%;transition:transform 1.1s cubic-bezier(.2,.7,.2,1);box-shadow:0 2px 0 #0b0f2e,0 30px 40px -18px rgba(24,18,43,.55),0 60px 90px -40px rgba(24,18,43,.45)}
+.in .screen{transform:rotateX(4deg) rotateY(-3deg) scale(1)}
+.screen:hover{transform:none}
+.screen video,.screen iframe{width:100%;aspect-ratio:16/9;display:block;border:0;border-radius:16px;background:#1d3b33}
+.screen .lab{position:absolute;left:18px;top:-15px;background:var(--red);color:#fff;font-size:14px;font-weight:800;padding:5px 12px;border-radius:6px;transform:translateZ(40px)}
+.floor{height:26px;margin:0 6%;background:radial-gradient(ellipse at 50% 0,rgba(24,18,43,.28),transparent 70%)}
+.cards{position:relative;min-height:470px}
+.card{position:absolute;inset:0 0 auto 0;background:#fbf7f0;border-radius:6px;padding:30px 30px 26px;box-shadow:0 1px 0 #d6cdbf,0 18px 30px -14px rgba(30,40,105,.35)}
+.card.back{transform:rotate(4deg) translate(14px,14px);background:#e9e0d2}
+.card.front{transform:rotate(-2.2deg);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.in .card.front{transform:rotate(-1deg)}
+.card:before{content:"";position:absolute;top:-12px;left:50%;width:96px;height:26px;margin-left:-48px;background:rgba(240,138,140,.55);transform:rotate(-3deg)}
+.card .ttl{font-size:14px;font-weight:800;letter-spacing:.16em;color:var(--red)}
+.card .dt{font-size:34px;font-weight:900;letter-spacing:-.03em;margin:6px 0 16px}
+.card dl{display:grid;grid-template-columns:64px 1fr;row-gap:10px;font-size:17px}
+.card dt{font-weight:800;color:var(--mut)}.card dd{font-weight:700}
+.card .who{display:flex;gap:14px;align-items:center;margin-top:20px;padding-top:16px;border-top:1px dashed #cfc6b8;font-size:15px;color:var(--mut)}
+.card .who img{width:62px;height:62px;object-fit:cover;object-position:50% 18%;border-radius:50%}
+.sub2{margin-top:28px;font-size:15px;color:var(--mut)}
+.sub2 a{text-decoration:underline;text-underline-offset:3px}
+/* 수업 흐름: 판서 카드 깊이 */
+.flow{margin-top:60px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;perspective:1600px}
+.fl{position:relative}
+.fl .ph{position:relative;border-radius:10px;overflow:hidden;background:#1d3b33;aspect-ratio:4/3;transform:translateY(40px) rotateX(18deg);opacity:0;transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .6s;box-shadow:0 26px 40px -20px rgba(0,0,0,.55)}
+.fl .ph img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.08);transition:transform 1.6s}
+.in .fl .ph{transform:none;opacity:1}.in .fl .ph img{transform:none}
+.in .fl:nth-child(2) .ph{transition-delay:.15s}.in .fl:nth-child(3) .ph{transition-delay:.3s}.in .fl:nth-child(4) .ph{transition-delay:.45s}
+.fl:nth-child(even){margin-top:46px}
+.fl .tc{display:inline-block;margin-top:18px;font-size:13px;font-weight:800;color:#ff8a8f;letter-spacing:.08em}
+.fl h3{font-size:22px;font-weight:900;margin:4px 0 6px;letter-spacing:-.02em}
+.fl p{font-size:15px;color:#c9cfee}
+.rail{position:relative;height:2px;background:rgba(255,255,255,.18);margin-top:44px}
+.rail i{position:absolute;left:0;top:0;height:2px;width:0;background:var(--red);transition:width 2.4s .3s ease}
+.in .rail i{width:100%}
+/* 수업 방식 */
+.how{margin-top:56px;border-top:3px solid var(--navy)}
+.how .r{display:grid;grid-template-columns:110px 1fr 300px;gap:28px;align-items:center;padding:34px 0;border-bottom:1px solid #cfc6b8}
+.how .n{font-size:64px;font-weight:900;line-height:1;color:var(--red);text-shadow:.05em .05em 0 var(--pink)}
+.how h3{font-size:clamp(24px,2.4vw,32px);font-weight:900;letter-spacing:-.03em;line-height:1.3}
+.how p{font-size:17px;color:var(--mut);margin-top:8px}
+.how figure{position:relative;transform:rotate(1.6deg);box-shadow:0 18px 30px -16px rgba(30,40,105,.5);border-radius:6px;overflow:hidden;background:#1d3b33}
+.how .r:nth-child(even) figure{transform:rotate(-1.8deg)}
+.how figure img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.how figcaption{position:absolute;left:8px;bottom:8px;background:rgba(24,18,43,.78);color:#fff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:4px}
+/* 달라지는 지점 */
+.chg{margin-top:56px;display:grid;grid-template-columns:1.25fr 1fr;gap:22px}
+.chg .big,.chg .sm{background:#fbf7f0;border-radius:14px;padding:34px;box-shadow:0 1px 0 #d6cdbf,0 24px 40px -26px rgba(30,40,105,.45)}
+.chg .big{grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between}
+.chg b{font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--red)}
+.chg h3{font-size:clamp(26px,2.8vw,40px);font-weight:900;letter-spacing:-.035em;line-height:1.22;margin:10px 0 12px}
+.chg .sm h3{font-size:clamp(22px,2vw,28px)}
+.chg p{font-size:16px;color:var(--mut)}
+.chg .src{margin-top:16px;font-size:13px;color:#8a86a0}
+.chg .eq{font-size:clamp(38px,4.4vw,60px);font-weight:900;color:var(--navy);letter-spacing:-.02em;margin-top:26px;font-family:Georgia,serif}
+.chg .eq span{color:var(--red)}
+@media(max-width:900px){.cls{grid-template-columns:1fr}.cards{min-height:440px}.flow{grid-template-columns:1fr 1fr}.fl:nth-child(even){margin-top:0}.how .r{grid-template-columns:70px 1fr}.how figure{grid-column:1/-1}.chg{grid-template-columns:1fr}.chg .big{grid-row:auto}}
+@media(max-width:700px){.screen{transform:rotateX(8deg) scale(.97)}.flow{grid-template-columns:1fr}.how .n{font-size:46px}.draft{bottom:84px}}
+@media(prefers-reduced-motion:reduce){.screen,.card.front,.fl .ph,.fl .ph img{transform:none!important;opacity:1!important}.rail i{width:100%!important}}
+
+/* 릴스 세 편 (v4) */
+.phones{margin-top:64px;display:flex;justify-content:center;gap:44px;perspective:1600px}
+.phn{width:250px;flex:none;text-align:left}
+.phn .bd{position:relative;border-radius:40px;padding:10px;background:#0d0f1c;box-shadow:0 2px 0 #2a3070 inset,0 40px 50px -24px rgba(0,0,0,.7),0 90px 80px -60px rgba(0,0,0,.6);transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.phn .bd:before{content:"";position:absolute;left:50%;top:18px;width:64px;height:8px;margin-left:-32px;border-radius:6px;background:#0d0f1c;z-index:2}
+.phn video{display:block;width:100%;aspect-ratio:9/16;border-radius:31px;background:#111;object-fit:cover;cursor:pointer}
+.phn.l .bd{transform:rotateY(28deg) rotateZ(-3deg) translateZ(-40px)}
+.phn.c .bd{transform:translateY(-26px) scale(1.04)}
+.phn.r .bd{transform:rotateY(-28deg) rotateZ(3deg) translateZ(-40px)}
+.in .phn.l .bd{transform:rotateY(14deg) rotateZ(-1.5deg)}
+.in .phn.r .bd{transform:rotateY(-14deg) rotateZ(1.5deg)}
+.phn .bd:hover{transform:none!important}
+.phn .snd{position:absolute;right:20px;bottom:22px;z-index:3;background:rgba(13,15,28,.72);color:#fff;font-size:12px;font-weight:800;padding:5px 10px;border-radius:20px;pointer-events:none}
+.phn.on .snd{background:var(--red)}
+.phn figcaption{margin-top:30px;font-size:15px;color:#c9cfee}
+.phn figcaption b{display:block;font-size:20px;font-weight:900;color:#fff;margin-bottom:4px;letter-spacing:-.02em}
+.phn figcaption i{font-style:normal;color:#ff8a8f;font-weight:800;margin-right:6px}
+.reels .hint{margin-top:44px;font-size:14px;color:#9ea6d6;text-align:center}
+@media(max-width:860px){.phones{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:22px;padding:30px 6vw 10px;margin:40px -6vw 0;perspective:none}.phn{width:66vw;scroll-snap-align:center}.phn .bd,.in .phn .bd{transform:none!important}}
 </style></head><body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WC6W34DC" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
@@ -156,7 +238,7 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
  <div class="w">
   <div class="k">대치프라임 능곡관 · 새 수학 선생님</div>
   <h1 class="t1"><span class="ln">공식보다</span><span class="ln"><span class="red">원리</span>를 먼저</span><span class="ln">짚는 수학.</span></h1>
-  <div class="sub fd"><span class="nw">남기림 선생님</span> · <span class="nw">초6 · 중1 · 중2</span> · <span class="nw">12월 14일(월)부터</span></div>
+  <div class="sub fd">남기림 선생님 · 초6 · 중1 · 중2</div>
  </div>
 </header>
 
@@ -203,28 +285,80 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
  </svg>
 </div></section>
 
-<!-- 5. 영상 -->
-<section class="pn paper rv" style="padding-top:40px"><div class="w">
- <h2 class="t2"><span class="ln">설명보다 먼저,</span><span class="ln">영상으로 만나 보세요.</span></h2>
- <div class="vid fd">
-  <video src="media/intro.mp4" poster="media/intro.jpg" controls playsinline preload="none"></video>
-  <div class="soon"><b>COMING SOON</b><strong>실제 수업 영상,<br>곧 이 자리에.</strong><p>첫 수업 주에 능곡관 교실에서 판서와 설명을 담아 올립니다.</p></div>
+<!-- 5. 실제 수업 (v3) -->
+<section class="pn paper rv" id="class" style="padding-top:40px"><div class="w">
+ <div class="k">REAL CLASS · 2026. 12. 21</div>
+ <h2 class="t2"><span class="ln">설명보다 먼저,</span><span class="ln"><span class="red">실제 수업</span>으로 만나 보세요.</span></h2>
+ <div class="cls fd">
+  <div class="stage">
+   <div class="screen"><span class="lab">실제 수업 · 2분 57초</span>
+    <iframe src="https://www.youtube-nocookie.com/embed/pEoGbSkib1w?rel=0" title="외우기 전에, 왜부터 — 남기림 선생님 실제 수업" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+   </div>
+   <div class="floor"></div>
+  </div>
+  <div class="cards">
+   <div class="card back" aria-hidden="true"></div>
+   <div class="card front">
+    <div class="ttl">이날의 수업</div>
+    <div class="dt">12월 21일 (월)</div>
+    <dl>
+     <dt>반</dt><dd>중2 A3 · 월·수 19:30</dd>
+     <dt>과정</dt><dd>3-2 과정</dd>
+     <dt>단원</dt><dd>삼각비의 활용 — 삼각형·사각형의 넓이</dd>
+     <dt>촬영</dt><dd>교실 뒤 고정 카메라, 22분 수업 그대로</dd>
+    </dl>
+    <div class="who"><img src="img/nam_std.jpg" alt="남기림 선생님">남기림 선생님 · 대치프라임 능곡관 수학</div>
+   </div>
+  </div>
+ </div>
+ <p class="sub2 fd">영상은 수업에서 장면만 골라 이었고, 말과 판서는 손대지 않았습니다. · <a href="https://youtu.be/pEoGbSkib1w" target="_blank" rel="noopener">유튜브에서 크게 보기</a> · <a href="https://youtu.be/-b4_Cgl4NXo" target="_blank" rel="noopener">선생님 소개 영상</a></p>
+</div></section>
+
+<!-- 5-2. 수업 흐름 (v3) -->
+<section class="pn bpn rv"><div class="w">
+ <div class="k">CLASS FLOW · 22분</div>
+ <h2 class="t2"><span class="ln">아는 공식에서 출발해,</span><span class="ln">새 공식까지 <span style="color:#ff5a60">이어 그립니다.</span></span></h2>
+ <div class="rail"><i></i></div>
+ <div class="flow">
+  <div class="fl"><div class="ph"><img src="img/board/b1_toc.jpg" alt="목차부터 짚고 판서" loading="lazy"></div><span class="tc">수업 01:15</span><h3>목차부터 짚고</h3><p>칠판 왼쪽 목차에 ‘길이 표현 ✓ · 특수각 ✓’. 오늘은 3번, 삼각형의 넓이.</p></div>
+  <div class="fl"><div class="ph"><img src="img/board/b2_tri.jpg" alt="끼인각으로 넓이 판서" loading="lazy"></div><span class="tc">수업 06:50</span><h3>끼인각으로 넓이</h3><p>두 변 x, y와 끼인각 A. 높이를 x sinA로 바꿔 ½xy sinA를 끌어냅니다.</p></div>
+  <div class="fl"><div class="ph"><img src="img/board/b3_obtuse.jpg" alt="둔각도 같은 틀로 판서" loading="lazy"></div><span class="tc">수업 12:25</span><h3>둔각도 같은 틀로</h3><p>135°는 180°−A로 보고 같은 식에. 예제 3 · 5 · 135° → 15√2/4.</p></div>
+  <div class="fl"><div class="ph"><img src="img/board/b5_quad.jpg" alt="사각형은 그림으로 판서" loading="lazy"></div><span class="tc">수업 20:35</span><h3>사각형은 그림으로</h3><p>대각선을 평행하게 옮겨 평행사변형으로 감싼 뒤, 다시 접어 ½.</p></div>
  </div>
 </div></section>
 
-<!-- 6. 시간표 -->
-<section class="pn paper rv" id="time" style="padding-top:40px"><div class="w">
- <div class="k">TIMETABLE · 12.14 MON~</div>
- <h2 class="t2"><span class="ln">지금 다니는 반,</span><span class="ln">그대로 이어 갑니다.</span></h2>
- <div class="tt">
-  <div class="r"><span class="c">초6 A</span><span class="d">화 · 목</span><span class="h">15:00</span><span class="m">개념원리 1-2 · 쎈B 1-2 — 중1 2학기 과정</span></div>
-  <div class="r"><span class="c">초6 B2</span><span class="d">월 · 수</span><span class="h">15:00</span><span class="m">우공비 Q+Q(표준) 1-1 — 중1 1학기 심화</span></div>
-  <div class="r"><span class="c">중1 B</span><span class="d">월 · 수</span><span class="h">17:00</span><span class="m">2학기 기말 대비 — 올백 기출문제집</span></div>
-  <div class="r"><span class="c">중1 C</span><span class="d">화 · 목</span><span class="h">17:00</span><span class="m">2학기 기말 대비 — 올백 기출문제집</span></div>
-  <div class="r"><span class="c">중1 B2</span><span class="d">화 · 목</span><span class="h">19:30</span><span class="m">2학기 기말 대비 — 올백 기출문제집</span></div>
-  <div class="r"><span class="c">중2 A3</span><span class="d">월 · 수</span><span class="h">19:30</span><span class="m">2학기 기말 대비 — 올백 기출문제집</span></div>
+<!-- 5-3. 수업 방식 (v3) -->
+<section class="pn paper rv"><div class="w">
+ <div class="k">HOW HE TEACHES · 영상에서 확인한 것만</div>
+ <h2 class="t2"><span class="ln">이날 수업에서 보인</span><span class="ln">세 가지 방식</span></h2>
+ <div class="how fd">
+  <div class="r"><div class="n">1</div><div><h3>목차로, 지금 어디인지 먼저</h3><p>칠판 왼쪽에 단원 목차를 적고 끝난 곳에 체크합니다. 오늘 배울 곳이 전체 중 어디인지 수업 내내 칠판에 보입니다.</p></div><figure><img src="img/board/b1_toc.jpg" alt="칠판 왼쪽 목차" loading="lazy"><figcaption>칠판 왼쪽 목차</figcaption></figure></div>
+  <div class="r"><div class="n">2</div><div><h3>아는 공식에서 새 공식으로</h3><p>밑변×높이×½에서 출발해, 높이를 x sinA로 바꾸면 ½xy sinA. 새 공식이 아는 공식에서 어떻게 나오는지부터 보여 줍니다.</p></div><figure><img src="img/board/b2_tri.jpg" alt="수업 06:50 판서" loading="lazy"><figcaption>수업 06:50 판서</figcaption></figure></div>
+  <div class="r"><div class="n">3</div><div><h3>그림으로 이유를 보여 줍니다</h3><p>사각형 넓이에 왜 ½이 붙는지, 평행사변형으로 감싼 그림으로 설명합니다. 설명 중간마다 “그치? 무슨 값?” 하고 묻습니다.</p></div><figure><img src="img/board/b5_quad.jpg" alt="수업 20:35 판서" loading="lazy"><figcaption>수업 20:35 판서</figcaption></figure></div>
  </div>
- <p class="note"><b>금요일 주간 테스트</b> · 반 이름은 2026년 기준 · 겨울방학 진도는 첫 수업 주에 안내합니다.</p>
+</div></section>
+
+<!-- 5-3b. 릴스 세 편 (v4) -->
+<section class="pn bpn rv reels"><div class="w">
+ <div class="k">REELS · 30초씩 세 편</div>
+ <h2 class="t2"><span class="ln">짧게 먼저 보고 싶다면,</span><span class="ln"><span style="color:#ff5a60">30초</span>씩 세 편.</span></h2>
+ <div class="phones">
+  <figure class="phn l"><div class="bd"><video src="media/nam_reelA.mp4" poster="media/reelA_poster.jpg" muted playsinline loop preload="metadata"></video><span class="snd">소리 끔 · 누르면 켜짐</span></div><figcaption><b><i>A</i>사각형 넓이엔 왜 ½이 붙을까</b>판서 클로즈업 + 선생님 목소리</figcaption></figure>
+  <figure class="phn c"><div class="bd"><video src="media/nam_reelB.mp4" poster="media/reelB_poster.jpg" muted playsinline loop preload="metadata"></video><span class="snd">소리 끔 · 누르면 켜짐</span></div><figcaption><b><i>B</i>22분 수업을 30초로</b>도입 · 개념 · 문제 · 확인</figcaption></figure>
+  <figure class="phn r"><div class="bd"><video src="media/nam_reelC.mp4" poster="media/reelC_poster.jpg" muted playsinline loop preload="metadata"></video><span class="snd">소리 끔 · 누르면 켜짐</span></div><figcaption><b><i>C</i>선생님 목소리 그대로</b>헷갈리는 곳부터 짚는 설명</figcaption></figure>
+ </div>
+ <p class="hint">화면을 누르면 소리와 함께 처음부터 재생됩니다.</p>
+</div></section>
+
+<!-- 5-4. 학생이 달라지는 지점 (v3) -->
+<section class="pn paper rv" style="padding-top:20px"><div class="w">
+ <div class="k">WHAT CHANGES</div>
+ <h2 class="t2"><span class="ln">외운 공식이 아니라,</span><span class="ln"><span class="red">다시 그려 낼 수 있는</span> 공식.</span></h2>
+ <div class="chg fd">
+  <div class="big"><div><b>이날 수업의 끝</b><h3>“왜 ½이냐”에<br>그림으로 답합니다.</h3><p>“평행사변형은 그냥 xy sinA, 이 사각형은 펼쳤던 걸 다시 접으니까 반. 이렇게 생각하면 좀 더 빠르게 외울 수 있지 않을까요?”</p><p class="src">12/21 수업 21:28~22:05, 선생님 말 그대로</p></div><div class="eq"><span>½</span> xy sinA</div></div>
+  <div class="sm"><b>헷갈리는 곳을 먼저 말해 줍니다</b><h3>“처음 배울 땐 많이 헷갈릴 거야.”</h3><p>같은 사각형인데 어디엔 ½이 붙고 어디엔 안 붙는 곳을 먼저 짚고, “연습하다 보면 금방 돼”로 맺습니다.</p><p class="src">12/21 수업 21:08~21:28</p></div>
+  <div class="sm"><b>연습은 많이, 모르는 건 따로</b><h3>문제 수는 늘리고, 난이도는 알맞게.</h3><p>교재를 바꾸는 반은 문제 수를 늘려 연습량을 확보하고, 막힌 학생은 따로 불러 봐 줍니다.</p><p class="src">선생님 면담(11/26 · 12/18) 내용</p></div>
+ </div>
 </div></section>
 
 <!-- 7. 관리 -->
@@ -242,7 +376,6 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 <!-- 8. 끝 화면 -->
 <section class="pn paper end rv" id="contact"><div class="w"><div class="grid">
  <div class="pb">
-  <div class="date ln">12월 14일(월)부터</div>
   <h2 class="t1 sh"><span class="ln">남기림</span><span class="ln">선생님</span></h2>
   <div class="org fd">대치프라임 능곡관 수학</div>
   <a class="tel fd" href="tel:0313130979">031-313-0979</a><br>
@@ -257,12 +390,20 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   <path fill="#18122b" d="M0 180 C300 150 600 210 900 175 S1300 160 1440 180 V260 H0Z"/>
  </svg></div>
 </section>
-<footer><div class="w"><span>대치프라임 · 학생의 교육과 미래를 디자인합니다</span><span>능곡관 · 경기 시흥시 장현능곡로 178 5층 · <span class="nw">031-313-0979</span></span></div></footer>
+<footer><div class="w"><span>대치프라임 · 학생의 교육과 미래를 디자인합니다</span><span>능곡관 · 경기 시흥시 장현능곡로 178 5층 · 031-313-0979</span></div></footer>
 
 <script>
 const words='원리 · 개념 · 유형 · 확장 · 수학 · ';const pat=document.querySelector('.pat');
 for(let i=0;i<16;i++){const d=document.createElement('div');d.textContent=words.repeat(8);pat.append(d)}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
 document.querySelectorAll('.rv').forEach(s=>io.observe(s));
+</script>
+<script>
+(function(){const vs=[...document.querySelectorAll('.phn video')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(v.muted)v.play().catch(()=>{})}else v.pause()}),{threshold:.5});
+vs.forEach(v=>{io.observe(v);v.addEventListener('click',()=>{const f=v.closest('.phn');const on=!f.classList.contains('on');
+ vs.forEach(o=>{o.muted=true;o.closest('.phn').classList.remove('on');o.closest('.phn').querySelector('.snd').textContent='소리 끔 · 누르면 켜짐'});
+ if(on){v.muted=false;v.currentTime=0;v.play();f.classList.add('on');f.querySelector('.snd').textContent='소리 켬 · 누르면 끔'}})});
+document.querySelectorAll('#class video').forEach(m=>m.addEventListener('play',()=>vs.forEach(o=>{o.muted=true;o.closest('.phn').classList.remove('on')})));})();
 </script>
 </body></html>
