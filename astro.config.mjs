@@ -6,7 +6,7 @@ import react from '@astrojs/react';
 
 export default defineConfig({
   site: 'https://dcprime.co.kr',
-  integrations: [sitemap(), react()],
+  integrations: [sitemap({ customPages: ['https://dcprime.co.kr/about/', 'https://dcprime.co.kr/about/space/', 'https://dcprime.co.kr/about/rules/'] }), react()],
   vite: {
     plugins: [tailwindcss()]
   }
