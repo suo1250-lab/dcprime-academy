@@ -11,6 +11,10 @@ import AcademyInfoSection from '../components/sections/AcademyInfoSection.astro'
 ---
 
 <Layout title="대치프라임 - 명문대 합격의 시작" description="대치프라임에서 압도적인 성적 향상과 명문대 합격을 경험하세요.">
+  <!-- 한 해 감사 영상: 2027-01-05까지 보임. 정리할 때 이 3줄과 public/thanks 삭제 -->
+  <link rel="stylesheet" href="/thanks/thanks.css">
+  <dc-thanks until="2027-01-05" href="/inquiry/" auto="5"></dc-thanks>
+  <script is:inline src="/thanks/thanks.js" defer></script>
   <HeroSection />
   <ResultsSection />
   <DifferentiationsSection />
