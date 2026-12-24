@@ -48,7 +48,14 @@
     import.meta.env.PUBLIC_SUPABASE_ANON_KEY
   );
 
-  (async () => {
+  // 화면 전환(ClientRouter)으로 메인에 돌아올 때마다 배너를 다시 그려야 한다
+  let timer: ReturnType<typeof setInterval> | undefined;
+
+  async function initHero() {
+    clearInterval(timer);
+    const section = document.getElementById('hero-section');
+    if (!section) return;
+
     // 주소 끝에 ?preview=hero 를 붙이면 숨김(비활성) 배너도 미리 볼 수 있다
     const preview = new URLSearchParams(location.search).get('preview') === 'hero';
     let query = supabase.from('hero_slides').select('*');
@@ -57,7 +64,8 @@
 
     if (!slides || slides.length === 0) return;
 
-    const section = document.getElementById('hero-section')!;
+    // 불러오는 사이 다른 화면으로 넘어갔으면 그만둔다
+    if (!section.isConnected) return;
     const wrapper = document.getElementById('hero-slides-wrapper')!;
     const dotsEl  = document.getElementById('hero-dots')!;
 
@@ -132,9 +140,12 @@
       dotsEl.classList.add('hidden');
     } else {
       // 자동 슬라이드 5초
-      setInterval(() => goTo(current + 1), 5000);
+      clearInterval(timer);
+      timer = setInterval(() => goTo(current + 1), 5000);
     }
 
     section.classList.remove('hidden');
-  })();
+  }
+
+  document.addEventListener('astro:page-load', initHero);
 </script>
