@@ -77,7 +77,9 @@ const divisions = ['임원진', '데스크와 튜터', '초등부', '중등부',
     const links: { url: string; label: string; icon: string }[] = [];
     const blog = String(f.blog_url ?? '').trim();
     const legacyClass = !f.class_url && blog && isOwnPage(blog) ? blog : '';
-    const classUrl = String(f.class_url ?? '').trim() || legacyClass;
+    // 관리자에 수업 소개 링크를 넣기 전까지 쓰는 기본값 (class_url이 있으면 그 값이 우선)
+    const fallbackClass = String(f.name ?? '').trim() === '박주원' ? '/math-parkjw/' : '';
+    const classUrl = String(f.class_url ?? '').trim() || legacyClass || fallbackClass;
     if (f.instagram_url) links.push({ url: f.instagram_url, label: '인스타그램', icon: ICON_INSTAGRAM });
     if (blog && !legacyClass) links.push({ url: blog, label: '블로그', icon: ICON_BLOG });
     if (f.youtube_url) links.push({ url: f.youtube_url, label: '유튜브', icon: ICON_YOUTUBE });
