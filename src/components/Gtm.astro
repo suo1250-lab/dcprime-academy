@@ -24,6 +24,12 @@ const GA_ID = 'G-CHTRRBGMQP';
       window.gtag = function(){ window.dataLayer.push(arguments); };
       window.gtag('js', new Date());
       window.gtag('config', GA_ID);
+
+      // 전화·카카오톡·겨울특강 신청 버튼 누른 횟수 (public/track.js)
+      var tr = document.createElement('script');
+      tr.async = true;
+      tr.src = '/track.js';
+      document.head.appendChild(tr);
     }
   </script>
 ) : (
