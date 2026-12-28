@@ -41,6 +41,9 @@ const TIMETABLE_SHEET_NAMES: Record<string, string> = {
 };
 // 2026 2학기 기말 내신대비 시간표 (다운로드 폴더 '홈페이지 적용' 시트 기준)
 const EXAM_PREP_TITLE = '26년 2학기 내신대비 시간표';
+// 시험 기간에만 true로 켜기 (끄면 버튼만 숨기고 내용·시트 연동은 그대로 둠, 2026-12-28 기말 종료로 끔)
+const SHOW_EXAM_PREP = false;
+const DEFAULT_TAB = SHOW_EXAM_PREP ? 'examprep' : 'korean';
 const EXAM_PREP_SCHOOLS = ['응곡중', '가온중', '장곡중'];
 const EXAM_PREP = [
   { school: '응곡중', grade: '중1', subject: '수학', campus: '장곡관', time: '월 · 수 17:00 ~', note: '금요일 주간테스트 별도' },
@@ -86,9 +89,13 @@ const examGroups = EXAM_PREP_SCHOOLS.map(school => ({
     <!-- 2×3 그리드 탭 -->
     <div class="bg-white border-b border-gray-200">
       <div class="container mx-auto px-4 py-4">
+        <div class="grid grid-cols-2 gap-2 mb-2">
+          <a href="/winter/" class="flex items-center justify-center text-center py-3.5 px-2 text-sm font-bold rounded-sm bg-brand text-white hover:bg-brand-dark transition-colors">2027 겨울방학 특강 보기</a>
+          <a href="/tentoten/" class="flex items-center justify-center text-center py-3.5 px-2 text-sm font-bold rounded-sm border border-brand text-brand bg-white hover:bg-brand-light transition-colors">겨울 텐투텐 보기</a>
+        </div>
         <button
           data-tab="examprep"
-          class="cur-tab w-full mb-2 py-4 text-sm font-bold rounded-sm border border-brand/30 bg-brand text-white transition-colors"
+          class:list={['cur-tab w-full mb-2 py-4 text-sm font-bold rounded-sm border border-brand/30 bg-brand text-white transition-colors', { hidden: !SHOW_EXAM_PREP }]}
         >
           <span id="examprep-tab-label">{EXAM_PREP_TITLE}</span>
         </button>
@@ -112,7 +119,7 @@ const examGroups = EXAM_PREP_SCHOOLS.map(school => ({
 
     <div class="container mx-auto px-4 py-16 max-w-3xl">
       {subjects.map((s, i) => (
-        <div id={`panel-${s.id}`} class="cur-panel hidden">
+        <div id={`panel-${s.id}`} class:list={['cur-panel', { hidden: s.id !== DEFAULT_TAB }]}>
           <h2 class="text-xl font-bold text-gray-900 mb-6">{s.label} 커리큘럼</h2>
           <div id={`content-${s.id}`} class="page-content-area text-gray-700 leading-relaxed">
             <p class="text-gray-400 text-sm text-center py-10">불러오는 중...</p>
@@ -235,7 +242,7 @@ const examGroups = EXAM_PREP_SCHOOLS.map(school => ({
         </div>
       ))}
 
-      <div id="panel-examprep" class="cur-panel">
+      <div id="panel-examprep" class:list={['cur-panel', { hidden: DEFAULT_TAB !== 'examprep' }]}>
         <h2 id="examprep-title" class="text-xl font-bold text-gray-900 mb-2">{EXAM_PREP_TITLE}</h2>
         <p class="text-sm text-gray-500 mb-6">학교를 선택하면 해당 학교 일정만 볼 수 있습니다.</p>
 
@@ -370,6 +377,9 @@ const examGroups = EXAM_PREP_SCHOOLS.map(school => ({
     }
 
     tabs.forEach(tab => tab.addEventListener('click', () => activate(tab.dataset.tab!)));
+    // 처음 열린 패널(서버에서 hidden 아닌 것)에 맞춰 탭 색 표시
+    const first = [...panels].find(p => !p.classList.contains('hidden'));
+    if (first) activate(first.id.replace('panel-', ''));
 
     // 내신대비 시간표: 학교 필터 (시트에서 다시 그려도 동작하도록 위임)
     document.getElementById('examprep-body')?.addEventListener('click', (e) => {
